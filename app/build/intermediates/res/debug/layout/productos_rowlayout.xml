@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:padding="6dip">
+
+    <CheckBox
+        android:id="@+id/checkProduct"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@+id/precio_producto"
+        android:layout_alignParentTop="true"
+        android:layout_marginRight="6dip"
+        android:clickable="true" />
+
+    <TextView
+        android:id="@+id/nombreProduct"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignWithParentIfMissing="true"
+        android:layout_toRightOf="@id/checkProduct"
+        android:gravity="center_vertical"
+        android:text="Nombre producto"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/precio_producto"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_below="@id/nombreProduct"
+        android:layout_toRightOf="@id/checkProduct"
+        android:ellipsize="marquee"
+        android:singleLine="true"
+        android:text="precio"
+        android:textSize="12sp" />
+
+    <!-- SRN comentado hasta implementación ImageButton
+        android:id="@+id/imageEdit"
+        android:scaleX="0.50"
+        android:scaleY="0.50"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@android:drawable/ic_menu_edit"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignRight="@+id/nombreProduct"
+        android:src="@android:drawable/ic_menu_edit"/ -->
+
+</RelativeLayout> <!-- From: file:/media/multimedia/PROGRAMACION/WORK/androidrepo/Recadero/app/src/main/res/layout/productos_rowlayout.xml -->

@@ -1,0 +1,45 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/action_add"
+        android:icon="@android:drawable/ic_menu_add"
+        android:orderInCategory="1"
+        android:showAsAction="always"
+        android:title="@string/add_product" />
+
+    <!--
+        item
+        android:id="@+id/action_settings"
+        android:orderInCategory="100"
+        android:showAsAction="always"
+        android:title="@string/action_settings"
+        android:icon="@android:drawable/ic_media_play"/
+    -->
+
+    <!-- item
+        android:id="@+id/action_archivar"
+        android:showAsAction="never"
+        android:title="@string/action_archivar_comprados"/>
+    <item
+        android:id="@+id/action_borrar"
+        android:showAsAction="never"
+        android:title="@string/action_limpiar_lista"/ -->
+    <item
+        android:id="@+id/a_More"
+        android:icon="@android:drawable/ic_menu_more"
+        android:orderInCategory="2"
+        android:showAsAction="always"
+        android:title="More">
+        <menu>
+            <item
+                android:id="@+id/action_archivar"
+                android:showAsAction="never"
+                android:title="@string/action_archivar_comprados" />
+            <item
+                android:id="@+id/action_borrar"
+                android:showAsAction="never"
+                android:title="@string/action_limpiar_lista" />
+        </menu>
+    </item>
+
+</menu><!-- From: file:/media/multimedia/PROGRAMACION/WORK/androidrepo/Recadero/app/src/main/res/menu/listas_compra.xml -->

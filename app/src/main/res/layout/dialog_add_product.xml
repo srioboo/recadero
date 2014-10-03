@@ -1,0 +1,75 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/RelativeLayout1"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:dividerPadding="@dimen/activity_vertical_margin"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context=".AddProductActivity">
+
+    <TextView
+        android:id="@+id/textNomProd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:text="Nombre del Producto"
+        android:textAppearance="?android:attr/textAppearanceMedium" />
+
+    <!-- SRN comentado temporal hasta implementacionSpinner
+        android:id="@+id/tienda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/precio_producto" />
+
+    <Spinner
+        android:id="@+id/marca"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/tienda" / -->
+
+    <EditText
+        android:id="@+id/nombre_producto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignLeft="@+id/textNomProd"
+        android:layout_below="@+id/textNomProd"
+        android:ems="10"
+        android:hint="Introduzca un nombre"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/precio_producto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/textPrecio"
+        android:ems="10"
+        android:hint="0.0"
+        android:inputType="numberDecimal" />
+
+    <TextView
+        android:id="@+id/textPrecio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignLeft="@+id/nombre_producto"
+        android:layout_below="@+id/nombre_producto"
+        android:text="Precio"
+        android:textAppearance="?android:attr/textAppearanceMedium" />
+
+    <!-- ImageButton
+        android:id="@+id/save_product"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentLeft="true"
+        android:contentDescription="Guardar"
+        android:src="@android:drawable/ic_menu_save" 
+        android:onClick="guardarProducto"/ -->
+
+</RelativeLayout>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:padding="6dip">
+
+    <TextView
+        android:id="@+id/cantidad"
+        style="@style/row_cantidad_comp"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:text="1"
+        android:textAlignment="textEnd" />
+
+    <TextView
+        android:id="@+id/nombre"
+        style="@style/nombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginLeft="5dp"
+        android:layout_toRightOf="@+id/cantidad"
+        android:text="Nombre producto" />
+
+    <TextView
+        android:id="@+id/precio_producto"
+        style="@style/precio_producto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/nombre"
+        android:layout_marginLeft="5dp"
+        android:layout_toRightOf="@+id/cantidad"
+        android:singleLine="true"
+        android:text="precio" />
+
+    <!-- ImageButton
+        android:id="@+id/edit_lista_row"
+        style="@style/edit_list_row"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignRight="@+id/nombre"
+        android:background="@android:drawable/ic_menu_edit"
+        android:src="@android:drawable/ic_menu_edit" / -->
+
+</RelativeLayout><!-- From: file:/media/multimedia/PROGRAMACION/WORK/androidrepo/Recadero/app/src/main/res/layout/lista_compra_rowlayout_comp.xml -->

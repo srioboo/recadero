@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:padding="6dip">
+
+    <TextView
+        android:id="@+id/cantidad"
+        style="@style/row_cantidad"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:clickable="true"
+        android:text="1"
+        android:textAlignment="textEnd" />
+
+    <TextView
+        android:id="@+id/nombre"
+        style="@style/nombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginLeft="5dp"
+        android:layout_toRightOf="@+id/cantidad"
+        android:text="@string/default_nom_product" />
+
+    <TextView
+        android:id="@+id/precio_producto"
+        style="@style/precio_producto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/nombre"
+        android:layout_marginLeft="5dp"
+        android:layout_toRightOf="@+id/cantidad"
+        android:singleLine="true"
+        android:text="@string/default_precio" />
+
+    <!-- ImageButton
+        android:id="@+id/edit_lista_row"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignRight="@+id/nombre"
+        android:background="@android:drawable/ic_menu_edit"
+        android:scaleX="0.50"
+        android:scaleY="0.50"
+        android:src="@android:drawable/ic_menu_edit"
+        style="@style/edit_list_row"/ -->
+
+    <ImageButton
+        android:id="@+id/edit_lista_row"
+        style="@style/edit_list_row"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignRight="@+id/nombre"
+        android:background="@drawable/ic_menu_moreoverflow_normal_holo_light"
+        android:contentDescription="@string/default_editar"
+        android:src="@drawable/ic_menu_moreoverflow_normal_holo_light" />
+
+    <!-- android:onClick="editarProductoLista" / -->
+
+</RelativeLayout>

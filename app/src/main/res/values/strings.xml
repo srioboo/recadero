@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Recadero</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_limpiar_lista">Limpiar lista compra</string>
+    <string name="action_archivar_comprados">Guardar comprados</string>
+    <string name="title_section1">Lista de la compra</string>
+    <string name="title_section2">Comprados</string>
+    <string name="title_section3">Section 3</string>
+    <string name="label_previsto">Previsto</string>
+    <string name="label_total">Total</string>
+    <string name="add_product">Añadir producto</string>
+    <string name="add_to_list">Añadir a lista de la compra</string>
+    <string name="title_activity_product_selection">ProductSelectionActivity</string>
+    <string name="bt_add_product">Añadir</string>
+    <string name="bt_limpiar_seleccion">Limpiar Seleccionados</string>
+    <string name="title_add_product">Añadir producto</string>
+    <string name="title_activity_listas_compra">ListasCompraActivity</string>
+    <string name="title_listacompra_list">ListasCompra</string>
+    <string name="title_listacompra_detail">ListaCompra Detail</string>
+    <string name="title_activity_add_product">AddProductActivity</string>
+    <string name="add_product_activity">Añadiendo un producto!</string>
+    <string name="btCancelar">Cancelar</string>
+    <string name="msgEditList">Seleccione una opción</string>
+
+    <string-array name="dialogEdit">
+        <item>Editar Producto</item>
+        <item>Borrar de la Lista</item>
+    </string-array>
+
+    <string name="gasto_total_value">0.0 €</string>
+    <string name="calculado_total_value">0.0 €</string>
+    <string name="bt_save_product">Guardar Productos en la Lista</string>
+    <string name="lstheader_buy">Comprados</string>
+    <string name="lstheader_notbuy">Compras seleccionadas</string>
+    <string name="bt_dialog_cancel">Cancelar</string>
+    <string name="bt_dialog_borrar">Borrar</string>
+    <string name="bt_dialog_ok">Aceptar</string>
+    <string name="opt_listelement_edit">Editar</string>
+    <string name="opt_listelement_delete">Borrar</string>
+    <string name="drawer_open">Abrir</string>
+    <string name="drawer_close">Cerrar</string>
+    <string name="title_activity_almacenados">Almacenados</string>
+    <string name="str_buscar_productos">Buscar productos…</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="hello_world">Hello world!</string>
+    <string name="default_nom_product">Nombre producto</string>
+    <string name="default_precio">precio</string>
+    <string name="default_editar">Editar</string>
+    <string name="title_activity_test">TestActivity</string>
+    <string name="title_activity_tiendas">Tiendas</string>
+    <string name="title_activity_navigation_drawer">NavigationDrawerActivity</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="action_example">Example action</string>
+
+</resources>

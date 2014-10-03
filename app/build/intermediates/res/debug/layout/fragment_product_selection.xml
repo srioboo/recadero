@@ -1,0 +1,51 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/LinearLayout1"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ProductSelectionActivity$DummySectionFragment">
+
+
+    <!-- Editext for Search -->
+    <EditText
+        android:id="@+id/inputSearch"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/str_buscar_productos"
+        android:inputType="textVisiblePassword" />
+
+    <ListView
+        android:id="@+id/listaProdSelc"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="8">
+
+    </ListView>
+
+    <!-- SRN TODO quitar esto que era una chapucilla LinearLayout
+        android:id="@+id/botonera_productos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        style="@style/contenedorInfo">
+
+        <ImageButton
+        android:id="@+id/btAddProduct"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@android:drawable/ic_menu_save" 
+        android:onClick="addProductToList"
+        android:contentDescription="@string/bt_save_product"/>
+   
+        <ImageButton
+            android:id="@+id/btLimpiarSelect"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="?android:attr/buttonBarButtonStyle"
+            android:contentDescription="@string/bt_limpiar_seleccion" />
+    </LinearLayout -->
+
+</LinearLayout>
+<!-- From: file:/media/multimedia/PROGRAMACION/WORK/androidrepo/Recadero/app/src/main/res/layout/fragment_product_selection.xml -->
