@@ -235,7 +235,7 @@ public class ListasCompraActivity extends FragmentActivity implements
                 Toast.makeText(this, "Menu archivar selected", Toast.LENGTH_SHORT)
                         .show();
                 IExpensesDAO almMng = new ExpensesDAO(this);
-                //almMng.
+                almMng.saveExpenses();
 
                 break;
 

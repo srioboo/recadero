@@ -29,22 +29,11 @@
     <list default="true" id="36dba4b3-6eb2-453a-9d34-456c300386d4" name="Default" comment="Cambios en las listas, el color de los elementos comprados y no comprados permite ahora diferenciarlos.">
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/build/intermediates/model_data.bin" afterPath="$PROJECT_DIR$/build/intermediates/model_data.bin" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/app/build/generated/source/buildConfig/debug/org/sirantar/recadero/BuildConfig.java" afterPath="$PROJECT_DIR$/app/build/generated/source/buildConfig/debug/org/sirantar/recadero/BuildConfig.java" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/app/src/main/java/org/sirantar/recadero/modelo/dao/ExpensesDAO.java" afterPath="$PROJECT_DIR$/app/src/main/java/org/sirantar/recadero/modelo/dao/ExpensesDAO.java" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/app/src/main/java/org/sirantar/recadero/modelo/dao/IExpensesDAO.java" afterPath="$PROJECT_DIR$/app/src/main/java/org/sirantar/recadero/modelo/dao/IExpensesDAO.java" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/app/src/main/java/org/sirantar/recadero/control/activity/ListasCompraActivity.java" afterPath="$PROJECT_DIR$/app/src/main/java/org/sirantar/recadero/control/activity/ListasCompraActivity.java" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/app/build/generated/source/r/debug/org/sirantar/recadero/R.java" afterPath="$PROJECT_DIR$/app/build/generated/source/r/debug/org/sirantar/recadero/R.java" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Recadero.iml" afterPath="$PROJECT_DIR$/Recadero.iml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/app/src/main/java/org/sirantar/recadero/modelo/RecaderoContract.java" afterPath="$PROJECT_DIR$/app/src/main/java/org/sirantar/recadero/modelo/RecaderoContract.java" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/app/app.iml" afterPath="$PROJECT_DIR$/app/app.iml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/build.gradle" afterPath="$PROJECT_DIR$/build.gradle" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/app/build.gradle" afterPath="$PROJECT_DIR$/app/build.gradle" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/build/intermediates/dex-cache/cache.xml" afterPath="$PROJECT_DIR$/build/intermediates/dex-cache/cache.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/gradle.xml" afterPath="$PROJECT_DIR$/.idea/gradle.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/local.properties" afterPath="$PROJECT_DIR$/local.properties" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/libraries/support_annotations_20_0_0.xml" afterPath="$PROJECT_DIR$/.idea/libraries/support_annotations_20_0_0.xml" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/libraries/support_v4_20_0_0.xml" afterPath="$PROJECT_DIR$/.idea/libraries/support_v4_20_0_0.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/vcs.xml" afterPath="$PROJECT_DIR$/.idea/vcs.xml" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
     </list>
     <list id="2c374452-6031-4d9c-90bb-da519b7af6cb" name="Rejected commit: Default" comment="Actualización a Android Studio" />
@@ -2237,7 +2226,11 @@
       <created>1411592086562</created>
       <updated>1411592086562</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Cambios en las listas, el color de los elementos comprados y no comprados permite ahora diferenciarlos.">
+      <created>1421537505434</created>
+      <updated>1421537505434</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TodoView" selected-index="0">
@@ -2275,6 +2268,7 @@
       <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.3295838" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
       <window_info id="Gradle Console" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.4623172" sideWeight="0.4065934" order="6" side_tool="true" content_ui="tabs" />
       <window_info id="Build Variants" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.2864137" sideWeight="0.5010661" order="1" side_tool="true" content_ui="tabs" />
+      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.2710911" sideWeight="0.64713067" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="Android" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.4623172" sideWeight="0.7765568" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Gradle" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.29681763" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.32845894" sideWeight="0.5" order="9" side_tool="false" content_ui="tabs" />
@@ -2287,7 +2281,6 @@
       <window_info id="Memory Monitor" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.3295838" sideWeight="0.5" order="13" side_tool="true" content_ui="tabs" />
       <window_info id="Preview" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.22911549" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.32659933" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
-      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.2710911" sideWeight="0.64713067" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.44769403" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
     </layout>
     <layout-to-restore>
@@ -2333,10 +2326,10 @@
       <TodoPanelSettings />
     </option>
     <MESSAGE value="Actualización a Android Studio" />
-    <MESSAGE value="Cambios en las listas, el color de los elementos comprados y no comprados permite ahora diferenciarlos." />
     <MESSAGE value="Cambios en las listas, el color de los elementos comprados y no comprados permite ahora diferenciarlos. Cambios estéticos en cabeceras y corrección de errores." />
     <MESSAGE value="Añadido numero de elmentos para comprar, y corregidas las etiquetas" />
-    <option name="LAST_COMMIT_MESSAGE" value="Añadido numero de elmentos para comprar, y corregidas las etiquetas" />
+    <MESSAGE value="Cambios en las listas, el color de los elementos comprados y no comprados permite ahora diferenciarlos." />
+    <option name="LAST_COMMIT_MESSAGE" value="Cambios en las listas, el color de los elementos comprados y no comprados permite ahora diferenciarlos." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
