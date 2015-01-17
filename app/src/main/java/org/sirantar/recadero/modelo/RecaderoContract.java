@@ -62,7 +62,7 @@ public class RecaderoContract {
         //fecha de almacenamiento o compra
         public static final String COLUMN_EXPE_DATE = "expenses_date";
 
-        //
+        //precio de la compra
         public static final String COLUMN_EXPE_AMOUNT = "amount";
     }
 }

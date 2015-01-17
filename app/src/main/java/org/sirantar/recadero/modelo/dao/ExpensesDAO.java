@@ -1,10 +1,15 @@
 package org.sirantar.recadero.modelo.dao;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 
-import org.sirantar.recadero.modelo.RecaderoSQLHelper;
+import org.sirantar.recadero.modelo.RecaderoContract;
 import org.sirantar.recadero.modelo.RecaderoContract.ExpensesEntry;
+import org.sirantar.recadero.modelo.RecaderoSQLHelper;
+
+import java.math.BigDecimal;
+import java.sql.Date;
 
 public class ExpensesDAO extends RecaderoSQLHelper implements IExpensesDAO {
 
@@ -30,9 +35,15 @@ public class ExpensesDAO extends RecaderoSQLHelper implements IExpensesDAO {
     }
 
     @Override
-    public void saveExpenses() {
-        // TODO Auto-generated method stub
+    public void saveExpenses(double precio) {
+        ContentValues values = new ContentValues();
+        values.put(ExpensesEntry.COLUMN_EXPE_AMOUNT, precio);
+       // values.put(ExpensesEntry.COLUMN_EXPE_DATE, new Date( System.currentTimeMillis()));
 
+
+
+        // TODO Auto-generated method stub
+        database.insert(ExpensesEntry.TABLE_EXPENSES, null, values);
     }
 
     @Override

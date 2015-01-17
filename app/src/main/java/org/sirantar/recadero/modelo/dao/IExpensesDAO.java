@@ -2,7 +2,7 @@ package org.sirantar.recadero.modelo.dao;
 
 public interface IExpensesDAO {
 
-    public void saveExpenses();
+    public void saveExpenses(double precio);
 
     public void findAllExpenses();
 
