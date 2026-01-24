@@ -10,15 +10,15 @@ Migrar el proyecto **Recadero** de:
 
 ## 📊 Estado Actual vs Objetivo
 
-| Aspecto | Actual | Objetivo |
-|---------|--------|----------|
-| **API Compilada** | 19 (2014) | 34 (2023) |
-| **Lenguaje** | Java | Kotlin |
-| **Database** | SQLite manual | Room type-safe |
-| **UI Framework** | Support Library | AndroidX |
-| **Arquitectura** | Ninguna | MVVM |
-| **Async** | AsyncTask | Coroutines |
-| **Gradle** | 1.0.0 | 8.1.0 |
+| Aspecto           | Actual          | Objetivo       |
+|-------------------|-----------------|----------------|
+| **API Compilada** | 19 (2014)       | 34 (2023)      |
+| **Lenguaje**      | Java            | Kotlin         |
+| **Database**      | SQLite manual   | Room type-safe |
+| **UI Framework**  | Support Library | AndroidX       |
+| **Arquitectura**  | Ninguna         | MVVM           |
+| **Async**         | AsyncTask       | Coroutines     |
+| **Gradle**        | 1.0.0           | 8.1.0          |
 
 ---
 
