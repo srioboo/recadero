@@ -1,16 +1,16 @@
 package org.sirantar.recadero.control.activity;
 
-import android.app.DialogFragment;
+import androidx.fragment.app.DialogFragment;;
 import android.content.Intent;
 import android.database.SQLException;
 import android.os.Bundle;
-import android.support.v4.app.ActionBarDrawerToggle;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentActivity;
+import androidx.appcompat.app.ActionBarDrawerToggle;;
+import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatActivity;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentPagerAdapter;
-import android.support.v4.view.ViewPager;
-import android.support.v4.widget.DrawerLayout;
+import androidx.viewpager.widget.ViewPager;;
+import androidx.drawerlayout.widget.DrawerLayout;;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;

@@ -2,7 +2,7 @@ package org.sirantar.recadero.control.activity;
 
 import android.app.Activity;
 import android.app.ActionBar;
-import android.app.DialogFragment;
+import androidx.fragment.app.DialogFragment;;
 import android.app.Fragment;
 import android.os.Bundle;
 import android.text.Editable;

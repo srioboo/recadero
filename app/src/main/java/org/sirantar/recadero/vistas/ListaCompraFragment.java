@@ -6,7 +6,7 @@ package org.sirantar.recadero.vistas;
 import android.content.Context;
 import android.database.SQLException;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.util.SparseArray;
 import android.view.LayoutInflater;
 import android.view.View;
