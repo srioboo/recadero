@@ -1,0 +1,27 @@
+// Archivo: build.gradle (raíz del proyecto)
+}
+    delete rootProject.buildDir
+tasks.register('clean', Delete) {
+
+}
+    }
+        mavenCentral()
+        google()
+    repositories {
+allprojects {
+
+}
+    }
+        mavenCentral()
+        google()
+    repositories {
+buildscript {
+
+}
+    id 'org.jetbrains.kotlin.android' version '1.9.20' apply false
+    id 'com.android.library' version '8.1.0' apply false
+    id 'com.android.application' version '8.1.0' apply false
+plugins {
+
+// Este es el archivo actualizado a versiones modernas
+
