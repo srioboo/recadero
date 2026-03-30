@@ -116,8 +116,8 @@ public class ListaProductosAdapter extends ArrayAdapter<Productos> {
         }
 
         if (productos != null) {
-            productosHolder.name.setText(prod.getNombreProducto());
-            productosHolder.price.setText(Utils.textToEuros((prod.getPrecio())));
+            productosHolder.name.setText(prod.nombreProducto);
+            productosHolder.price.setText(Utils.textToEuros((prod.precio)));
 
             //esto se realiza asi para evitar errores en los check de las lista
             Productos producto = prod;
@@ -135,9 +135,9 @@ public class ListaProductosAdapter extends ArrayAdapter<Productos> {
             @Override
             public boolean onLongClick(View v) {
 
-                int idProducto = prod.getId();
-                BigDecimal cantidad = prod.getPrecio();
-                String nombre = prod.getNombreProducto();
+                int idProducto = prod.id;
+                BigDecimal cantidad = prod.precio;
+                String nombre = prod.nombreProducto;
 
                 Bundle args = new Bundle();
                 args.putString(Productos.NOMBRE_PRODUCTO, nombre);
@@ -186,7 +186,7 @@ public class ListaProductosAdapter extends ArrayAdapter<Productos> {
 
                 //comprobamos que esten en el backup de productos
                 for (Productos pro : productosBackUp) {
-                    if (pro.getNombreProducto().toLowerCase().contains(constraint.toString())) {
+                    if (pro.nombreProducto.toLowerCase().contains(constraint.toString())) {
                         //añadimos a los resultados filtrados
                         filteredResults.add(pro);
 

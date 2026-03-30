@@ -6,7 +6,7 @@ import android.database.SQLException;
 import org.sirantar.recadero.modelo.RecaderoContract;
 import org.sirantar.recadero.modelo.bean.Productos;
 import org.sirantar.recadero.modelo.dao.IProductosDAO;
-import org.sirantar.recadero.modelo.dao.ProductosDAO;
+import org.sirantar.recadero.modelo.db.ProductoDAO;
 
 import java.util.ArrayList;
 
@@ -20,7 +20,7 @@ public class ProductSelectionComplexFragment extends ProductSelectionFragment {
     public void createData(Context context) {
 
         // obtener productos desde base de datos
-        IProductosDAO prodManager = new ProductosDAO(
+        IProductosDAO prodManager = new ProductoDAO(
                 context);
         //SRN prodManager.open();
 

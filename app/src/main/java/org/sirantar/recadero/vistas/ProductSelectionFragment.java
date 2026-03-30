@@ -16,7 +16,7 @@ import org.sirantar.recadero.R;
 import org.sirantar.recadero.modelo.RecaderoContract;
 import org.sirantar.recadero.modelo.bean.Productos;
 import org.sirantar.recadero.modelo.dao.IProductosDAO;
-import org.sirantar.recadero.modelo.dao.ProductosDAO;
+import org.sirantar.recadero.modelo.db.ProductoDAO;
 import org.sirantar.recadero.vistas.adapters.ListaProductosAdapter;
 
 import java.util.ArrayList;
@@ -114,7 +114,7 @@ public class ProductSelectionFragment extends Fragment {
     public void createData(Context context) {
 
         // obtener productos desde base de datos
-        IProductosDAO prodManager = new ProductosDAO(
+        IProductosDAO prodManager = new ProductoDAO(
                 context);
         //SRN prodManager.open();
 

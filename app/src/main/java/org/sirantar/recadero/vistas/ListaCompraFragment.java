@@ -17,7 +17,7 @@ import org.sirantar.recadero.R;
 import org.sirantar.recadero.modelo.bean.Grupos;
 import org.sirantar.recadero.modelo.bean.Productos;
 import org.sirantar.recadero.modelo.dao.IProductosDAO;
-import org.sirantar.recadero.modelo.dao.ProductosDAO;
+import org.sirantar.recadero.modelo.db.ProductoDAO;
 import org.sirantar.recadero.utils.Utils;
 import org.sirantar.recadero.vistas.adapters.ComplexExpandableListAdapter;
 
@@ -82,7 +82,7 @@ public class ListaCompraFragment extends Fragment {
     public void createData(Context context) {
 
         // Rellenamos los productos por comprar
-        IProductosDAO prodManager = new ProductosDAO(context);
+        IProductosDAO prodManager = new ProductoDAO(context);
         // SRN prodManager.open();
         try {
             productos = prodManager.obtenerProductosSelcDeLista(false);

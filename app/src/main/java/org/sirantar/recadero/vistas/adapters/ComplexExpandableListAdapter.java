@@ -99,9 +99,9 @@ public class ComplexExpandableListAdapter extends BaseExpandableListAdapter {
         productosHolder.price = precio;
         productosHolder.amount = cantidad;
 
-        nombre.setText(child.getNombreProducto());
-        precio.setText(Utils.textToEuros(String.valueOf(child.getPrecio())));
-        cantidad.setText(String.valueOf(child.getCantidad()));
+        nombre.setText(child.nombreProducto);
+        precio.setText(Utils.textToEuros(String.valueOf(child.precio)));
+        cantidad.setText(String.valueOf(child.cantidad));
 
         // la lista de la compra
         final ListasCompraActivity listasComprAct = (ListasCompraActivity) context;
@@ -195,9 +195,9 @@ public class ComplexExpandableListAdapter extends BaseExpandableListAdapter {
             @Override
             public void onClick(View v) {
 
-                int idProducto = child.getId();
-                BigDecimal cantidad = child.getPrecio();
-                String nombre = child.getNombreProducto();
+                int idProducto = child.id;
+                BigDecimal cantidad = child.precio;
+                String nombre = child.nombreProducto;
 
                 Bundle args = new Bundle();
                 args.putString(Productos.NOMBRE_PRODUCTO, nombre);
@@ -219,12 +219,12 @@ public class ComplexExpandableListAdapter extends BaseExpandableListAdapter {
             public void onClick(View v) {
                 // TODO Auto-generated method stub
                 //Toast.makeText(context, "pulsado", Toast.LENGTH_SHORT).show();
-                int idProducto = child.getId();
+                int idProducto = child.id;
 
 
                 Bundle args = new Bundle();
                 args.putInt(Productos.ID_PRODUCTO, idProducto);
-                args.putInt(Productos.CANTIDAD_PRODUCTO, child.getCantidad());
+                args.putInt(Productos.CANTIDAD_PRODUCTO, child.cantidad);
                 dialogNumber.setArguments(args);
                 dialogNumber.show(manager, "DialogEditElementNumber");
             }

@@ -4,7 +4,7 @@
 
 ### Día 1-2: Actualizar Gradle y Dependencias
 
-#### Paso 1: Crear backup completo
+#### Paso 1: Crear backup completo - DONE
 ```bash
 # Terminal
 cd /Users/salrio/WORK/recadero
@@ -12,7 +12,7 @@ git commit -am "Backup antes de migración"
 git tag backup-$(date +%Y%m%d-%H%M%S)
 ```
 
-#### Paso 2: Actualizar build.gradle raíz
+#### Paso 2: Actualizar build.gradle raíz - DONE
 **Archivo:** `build.gradle` (línea 1-16)
 
 Cambiar:
@@ -52,7 +52,7 @@ allprojects {
 }
 ```
 
-#### Paso 3: Actualizar build.gradle del app
+#### Paso 3: Actualizar build.gradle del app - DONE
 **Archivo:** `app/build.gradle` (línea 1-23)
 
 Reemplazar COMPLETAMENTE por:
@@ -142,7 +142,7 @@ dependencies {
 }
 ```
 
-#### Paso 4: Sincronizar Gradle
+#### Paso 4: Sincronizar Gradle - DONE
 ```bash
 # En Android Studio o terminal
 ./gradlew clean
@@ -151,7 +151,7 @@ dependencies {
 
 ### Día 3: Migración a AndroidX
 
-#### Paso 5: Usar herramienta de Android Studio
+#### Paso 5: Usar herramienta de Android Studio - DONE
 En Android Studio:
 1. `Tools` → `Android` → `Migrate to AndroidX`
 2. Dejar que la herramienta automática haga los cambios
@@ -163,7 +163,7 @@ En Android Studio:
 
 ### Día 4-5: Preparar estructura de Kotlin
 
-#### Paso 6: Crear estructura de directorios
+#### Paso 6: Crear estructura de directorios - DONE
 ```bash
 mkdir -p app/src/main/java/org/sirantar/recadero/modelo/db
 mkdir -p app/src/main/java/org/sirantar/recadero/control/viewmodel
@@ -171,7 +171,7 @@ touch app/src/main/java/org/sirantar/recadero/modelo/db/RecaderoDatabase.kt
 touch app/src/main/java/org/sirantar/recadero/control/viewmodel/BaseViewModel.kt
 ```
 
-#### Paso 7: Crear archivos base de Room Database
+#### Paso 7: Crear archivos base de Room Database - DONE
 Copiar contenido de `EJEMPLOS_ROOM_DATABASE.kt` a:
 - `app/src/main/java/org/sirantar/recadero/modelo/db/RecaderoDatabase.kt`
 
@@ -181,7 +181,7 @@ Copiar contenido de `EJEMPLOS_ROOM_DATABASE.kt` a:
 
 ### Día 6-7: Convertir ActivityBase y Beans
 
-#### Paso 8: Convertir beans/modelos
+#### Paso 8: Convertir beans/modelos - DONE
 **Archivos a convertir:**
 - `Productos.java` → `Producto.kt` (como data class)
 - `Tiendas.java` → `Tienda.kt`
@@ -225,7 +225,7 @@ data class Productos(
 1. Click derecho en archivo Java
 2. `Convert` → `Convert to Kotlin`
 
-#### Paso 9: Crear base de ViewModels
+#### Paso 9: Crear base de ViewModels - DONE
 Crear `app/src/main/java/org/sirantar/recadero/control/viewmodel/RecaderoViewModel.kt`:
 
 ```kotlin
@@ -240,7 +240,7 @@ abstract class RecaderoViewModel : ViewModel() {
 
 ### Día 8-9: Convertir DAOs a Room
 
-#### Paso 10: Reemplazar ProductosDAO.java
+#### Paso 10: Reemplazar ProductosDAO.java - DONE
 **Ubicación:** `app/src/main/java/org/sirantar/recadero/modelo/dao/ProductosDAO.java`
 
 Eliminar archivo y crear:
@@ -250,7 +250,7 @@ Eliminar archivo y crear:
 
 Copiar de `EJEMPLOS_ROOM_DATABASE.kt`
 
-#### Paso 11: Reemplazar ListasCompraDAO.java
+#### Paso 11: Reemplazar ListasCompraDAO.java - DONE
 Aplicar mismo patrón que ProductosDAO
 
 ### Día 10: Convertir Activities
