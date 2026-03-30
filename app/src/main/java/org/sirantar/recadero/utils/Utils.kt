@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.TextView
 import org.sirantar.recadero.R
 import org.sirantar.recadero.modelo.bean.Productos
+import org.sirantar.recadero.modelo.db.ProductoRepository
 import java.math.BigDecimal
 
 /**
@@ -46,17 +47,17 @@ object Utils {
         //encontramos el total y lo asignamos a gastos total
         var resultado: Array<BigDecimal?>? = null
 
-        val proManger: ProductoDAO = ProductoDAO(rootView.getContext())
+        val proManger: ProductoRepository = ProductoRepository()
 
         //SRN proManger.open();
         try {
             //obtenemos los productos de la lista para obtener el total previsto
-            resultado = proManger.obtenerTotales()
+            // TODO: FIX - resultado = proManger.obtenerTotales()
         } catch (e: Exception) {
             // TODO Auto-generated catch block
             e.printStackTrace()
         } finally {
-            proManger.close()
+            // TODO: unnecesary ? -- proManger.close()
         }
 
         //Actualizamos los campos totales
@@ -96,17 +97,17 @@ object Utils {
     ) {
         var resultado: Array<BigDecimal?>? = null
 
-        val proManger: IProductosDAO = ProductoDAO(context)
+        val proManger: ProductoRepository = ProductoRepository()
 
         //SRN proManger.open();
         try {
             //obtenemos los productos de la lista para obtener el total previsto
-            resultado = proManger.obtenerTotales()
+            // TODO FIX - resultado = proManger.obtenerTotales()
         } catch (e: Exception) {
             // TODO Auto-generated catch block
             e.printStackTrace()
         } finally {
-            proManger.close()
+            // TODO: unnecesary ? -- proManger.close()
         }
 
         Utils.actualizaCamposTotales(resultado!!, totalCalculado, totalComprado)
@@ -140,12 +141,12 @@ object Utils {
      * @param rootView
      * @param totales
      */
-    private fun actualizaCamposTotales(totales: Array<BigDecimal?>, rootView: View) {
+    private fun actualizaCamposTotales(totales: Array<BigDecimal?>, rootView: View?) {
         val totalCalculado: TextView
         val totalComprado: TextView
         //Se actualizan los datos del precio y se actualizan los campos de texto
-        totalCalculado = rootView.findViewById<View?>(R.id.gasto_previsto) as TextView
-        totalComprado = rootView.findViewById<View?>(R.id.gasto_total) as TextView
+        totalCalculado = rootView?.findViewById<View?>(R.id.gasto_previsto) as TextView
+        totalComprado = rootView?.findViewById<View?>(R.id.gasto_total) as TextView
         totalCalculado.setText(textToEuros(totales[0]))
         totalComprado.setText(textToEuros(totales[1]))
     }

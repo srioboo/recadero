@@ -1,6 +1,5 @@
 package org.sirantar.recadero.modelo.db
 
-import ListaCompraEntity
 import kotlinx.coroutines.flow.Flow
 import java.util.Date
 

@@ -1,6 +1,6 @@
 package org.sirantar.recadero.modelo.db
 
-import TiendaEntity
+// import TiendaEntity
 import kotlinx.coroutines.flow.Flow
 
 class TiendaRepository: ITiendaDAO {

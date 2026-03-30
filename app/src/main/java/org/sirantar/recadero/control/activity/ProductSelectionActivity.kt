@@ -61,7 +61,7 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         val lstCompMng: ListaCompraRepository = ListaCompraRepository()
 
         fragment?.productos?.forEach { producto ->
-            if (producto.isSelected) {
+            if (producto?.isSelected == true) {
                 /* TODO: change methods for dababase tasks
                 val cantidad = lstCompMng.cantidadProductoEnLista(producto)
                 if (cantidad <= 0) {
@@ -128,8 +128,14 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         actualizarLista()
     }
 
-    override fun onDialogPositiveClickEdit(dialog: DialogFragment, idProducto: Int, nombre: String?, precio: Double) {
-        dialog.dismiss()
+    override fun onDialogPositiveClickEdit(
+        dialog: DialogFragment?,
+        idProducto: Int,
+        nombre: String?,
+        precio: Double
+    ) {
+        // TODO("Not yet implemented")
+        dialog?.dismiss()
         val dialProMod = DialogModifyProduct()
         val bun = Bundle()
         bun.putInt(Productos.ID_PRODUCTO, idProducto)
@@ -137,6 +143,7 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         bun.putDouble(Productos.PRECIO_PRODUCTO, precio)
         dialProMod.arguments = bun
         dialProMod.show(supportFragmentManager, "DialogModifyProduct")
+
     }
 
     override fun onDialogPositiveClickDelete(

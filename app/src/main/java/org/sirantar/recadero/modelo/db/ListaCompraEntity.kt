@@ -1,8 +1,9 @@
+package org.sirantar.recadero.modelo.db
+
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
-import org.sirantar.recadero.modelo.db.ProductoEntity
 import java.util.Date
 
 @Entity(

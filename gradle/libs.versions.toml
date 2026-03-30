@@ -6,13 +6,14 @@ junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 lifecycleRuntimeKtx = "2.8.7"
 activityCompose = "1.9.3"
-kotlin = "2.1.10"
+kotlin = "2.1.0"
 composeBom = "2024.12.01"
 room = "2.6.1"
 appcompat = "1.7.1"
 fragmentKtx = "1.8.5"
 drawerlayout = "1.2.0"
 viewpager = "1.1.0"
+ksp = "2.1.0-1.0.29"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -42,4 +43,4 @@ androidx-viewpager = { group = "androidx.viewpager", name = "viewpager", version
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-ksp = { id = "com.google.devtools.ksp", version = "2.1.10-1.0.29" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

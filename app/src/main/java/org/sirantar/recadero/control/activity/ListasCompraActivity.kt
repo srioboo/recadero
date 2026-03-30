@@ -138,8 +138,20 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
         actualizarLista()
     }
 
-    override fun onDialogPositiveClickEdit(dialog: DialogFragment, idProducto: Int, nombre: String?, precio: Double) {
-        dialog.dismiss()
+    override fun onDialogNegativeClick(dialog: DialogFragment?) {
+        // TODO("Not yet implemented")
+        dialog?.dismiss()
+
+    }
+
+    override fun onDialogPositiveClickEdit(
+        dialog: DialogFragment?,
+        idProducto: Int,
+        nombre: String?,
+        precio: Double
+    ) {
+        // TODO("Not yet implemented")
+        dialog?.dismiss()
         val dialProMod = DialogModifyProduct()
         val bun = Bundle()
         bun.putInt(Productos.ID_PRODUCTO, idProducto)
@@ -163,10 +175,6 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
 
     override fun onEditProduct(dialog: DialogFragment?, idProducto: Int, nombre: String?, precio: Double) {
         actualizarLista()
-    }
-
-    override fun onDialogNegativeClick(dialog: DialogFragment) {
-        dialog.dismiss()
     }
 
     inner class SectionsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {

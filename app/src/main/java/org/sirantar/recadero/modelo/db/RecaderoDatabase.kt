@@ -4,8 +4,6 @@
 
 package org.sirantar.recadero.modelo.db
 
-import ListaCompraEntity
-import TiendaEntity
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room

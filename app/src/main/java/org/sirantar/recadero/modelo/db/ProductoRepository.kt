@@ -28,6 +28,10 @@ class ProductoRepository : IProductoDAO {
         TODO("Not yet implemented")
     }
 
+    override suspend fun deleteProducto(producto: ProductoEntity) {
+        TODO("Not yet implemented")
+    }
+
     suspend fun deleteProducto(producto: Flow<ProductoEntity>) {
         TODO("Not yet implemented")
     }

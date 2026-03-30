@@ -1,6 +1,5 @@
 package org.sirantar.recadero.modelo.db
 
-import TiendaEntity
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
@@ -12,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ITiendaDAO {
 
-    @Insert(onConflict = OnConflictStrategy.Companion.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTienda(tienda: TiendaEntity): Long
 
     @Update

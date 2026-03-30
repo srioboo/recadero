@@ -1,3 +1,5 @@
+package org.sirantar.recadero.modelo.db
+
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
