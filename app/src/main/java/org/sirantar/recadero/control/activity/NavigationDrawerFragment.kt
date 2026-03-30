@@ -1,34 +1,35 @@
 package org.sirantar.recadero.control.activity
 
-
-import android.R
-import android.app.Activity
-import android.app.Fragment
+import android.content.Context
+import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.os.Bundle
+import android.preference.PreferenceManager
+import android.view.LayoutInflater
 import android.view.Menu
+import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.ListView
+import android.widget.Toast
+import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.Fragment
+import org.sirantar.recadero.R
 
 /**
  * Fragment used for managing interactions for and presentation of a navigation drawer.
- * See the [
- * design guidelines](https://developer.android.com/design/patterns/navigation-drawer.html#Interaction) for a complete explanation of the behaviors implemented here.
  */
 class NavigationDrawerFragment : Fragment() {
-    /**
-     * A pointer to the current callbacks instance (the Activity).
-     */
+
     private var mCallbacks: NavigationDrawerCallbacks? = null
-
-    /**
-     * Helper component that ties the action bar to the navigation drawer.
-     */
     private var mDrawerToggle: ActionBarDrawerToggle? = null
-
     private var mDrawerLayout: DrawerLayout? = null
     private var mDrawerListView: ListView? = null
     private var mFragmentContainerView: View? = null
@@ -40,9 +41,7 @@ class NavigationDrawerFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Read in the flag indicating whether or not the user has demonstrated awareness of the
-        // drawer. See PREF_USER_LEARNED_DRAWER for details.
-        val sp: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(getActivity())
+        val sp: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
         mUserLearnedDrawer = sp.getBoolean(PREF_USER_LEARNED_DRAWER, false)
 
         if (savedInstanceState != null) {
@@ -50,13 +49,11 @@ class NavigationDrawerFragment : Fragment() {
             mFromSavedInstanceState = true
         }
 
-        // Select either the default item (0) or the last selected item.
         selectItem(mCurrentSelectedPosition)
     }
 
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        // Indicate that this fragment would like to influence the set of actions in the action bar.
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         setHasOptionsMenu(true)
     }
 
@@ -67,123 +64,86 @@ class NavigationDrawerFragment : Fragment() {
         mDrawerListView = inflater.inflate(
             R.layout.fragment_navigation_drawer, container, false
         ) as ListView?
-        mDrawerListView!!.setOnItemClickListener(object : OnItemClickListener {
-            override fun onItemClick(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
+        
+        mDrawerListView?.apply {
+            onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
                 selectItem(position)
             }
-        })
-        mDrawerListView!!.setAdapter(
-            ArrayAdapter<String?>(
-                this.actionBar.getThemedContext(),
-                R.layout.simple_list_item_activated_1,
-                R.id.text1,
-                arrayOf<String?>(
+            
+            adapter = ArrayAdapter(
+                requireContext(),
+                android.R.layout.simple_list_item_activated_1,
+                android.R.id.text1,
+                arrayOf(
                     getString(R.string.title_section1),
                     getString(R.string.title_section2),
-                    getString(R.string.title_section3),
+                    getString(R.string.title_section3)
                 )
             )
-        )
-        mDrawerListView!!.setItemChecked(mCurrentSelectedPosition, true)
+            setItemChecked(mCurrentSelectedPosition, true)
+        }
         return mDrawerListView
     }
 
     val isDrawerOpen: Boolean
-        get() = mDrawerLayout != null && mDrawerLayout.isDrawerOpen(mFragmentContainerView)
+        get() = mDrawerLayout?.isDrawerOpen(mFragmentContainerView!!) == true
 
-    /**
-     * Users of this fragment must call this method to set up the navigation drawer interactions.
-     * 
-     * @param fragmentId   The android:id of this fragment in its activity's layout.
-     * @param drawerLayout The DrawerLayout containing this fragment's UI.
-     */
     fun setUp(fragmentId: Int, drawerLayout: DrawerLayout?) {
-        mFragmentContainerView = getActivity().findViewById<View?>(fragmentId)
+        mFragmentContainerView = requireActivity().findViewById(fragmentId)
         mDrawerLayout = drawerLayout
 
-        // set a custom shadow that overlays the main content when the drawer opens
-        mDrawerLayout.setDrawerShadow(R.drawable.drawer_shadow, GravityCompat.START)
+        mDrawerLayout?.setDrawerShadow(R.drawable.drawer_shadow, GravityCompat.START)
 
-        // set up the drawer's list view with items and click listener
-        val actionBar: ActionBar = this.actionBar
-        actionBar.setDisplayHomeAsUpEnabled(true)
-        actionBar.setHomeButtonEnabled(true)
+        val actionBar = supportActionBar
+        actionBar?.apply {
+            setDisplayHomeAsUpEnabled(true)
+            setHomeButtonEnabled(true)
+        }
 
-        // ActionBarDrawerToggle ties together the the proper interactions
-        // between the navigation drawer and the action bar app icon.
         mDrawerToggle = object : ActionBarDrawerToggle(
-            getActivity(),  /* host Activity */
-            mDrawerLayout,  /* DrawerLayout object */
-            R.drawable.ic_drawer,  /* nav drawer image to replace 'Up' caret */
-            R.string.navigation_drawer_open,  /* "open drawer" description for accessibility */
-            R.string.navigation_drawer_close /* "close drawer" description for accessibility */
+            requireActivity(),
+            mDrawerLayout,
+            R.string.navigation_drawer_open,
+            R.string.navigation_drawer_close
         ) {
-            public override fun onDrawerClosed(drawerView: View?) {
+            override fun onDrawerClosed(drawerView: View) {
                 super.onDrawerClosed(drawerView)
-                if (!isAdded()) {
-                    return
-                }
-
-                getActivity().invalidateOptionsMenu() // calls onPrepareOptionsMenu()
+                if (!isAdded) return
+                requireActivity().invalidateOptionsMenu()
             }
 
-            public override fun onDrawerOpened(drawerView: View?) {
+            override fun onDrawerOpened(drawerView: View) {
                 super.onDrawerOpened(drawerView)
-                if (!isAdded()) {
-                    return
-                }
+                if (!isAdded) return
 
                 if (!mUserLearnedDrawer) {
-                    // The user manually opened the drawer; store this flag to prevent auto-showing
-                    // the navigation drawer automatically in the future.
                     mUserLearnedDrawer = true
-                    val sp: SharedPreferences = PreferenceManager
-                        .getDefaultSharedPreferences(getActivity())
-                    sp.edit().putBoolean(PREF_USER_LEARNED_DRAWER, true).apply()
+                    PreferenceManager.getDefaultSharedPreferences(requireContext())
+                        .edit().putBoolean(PREF_USER_LEARNED_DRAWER, true).apply()
                 }
-
-                getActivity().invalidateOptionsMenu() // calls onPrepareOptionsMenu()
+                requireActivity().invalidateOptionsMenu()
             }
         }
 
-        // If the user hasn't 'learned' about the drawer, open it to introduce them to the drawer,
-        // per the navigation drawer design guidelines.
         if (!mUserLearnedDrawer && !mFromSavedInstanceState) {
-            mDrawerLayout.openDrawer(mFragmentContainerView)
+            mDrawerLayout?.openDrawer(mFragmentContainerView!!)
         }
 
-        // Defer code dependent on restoration of previous instance state.
-        mDrawerLayout.post(object : Runnable {
-            override fun run() {
-                mDrawerToggle.syncState()
-            }
-        })
-
-        mDrawerLayout.setDrawerListener(mDrawerToggle)
+        mDrawerLayout?.post { mDrawerToggle?.syncState() }
+        mDrawerLayout?.addDrawerListener(mDrawerToggle!!)
     }
 
     private fun selectItem(position: Int) {
         mCurrentSelectedPosition = position
-        if (mDrawerListView != null) {
-            mDrawerListView!!.setItemChecked(position, true)
-        }
-        if (mDrawerLayout != null) {
-            mDrawerLayout.closeDrawer(mFragmentContainerView)
-        }
-        if (mCallbacks != null) {
-            mCallbacks!!.onNavigationDrawerItemSelected(position)
-        }
+        mDrawerListView?.setItemChecked(position, true)
+        mDrawerLayout?.closeDrawer(mFragmentContainerView!!)
+        mCallbacks?.onNavigationDrawerItemSelected(position)
     }
 
-    override fun onAttach(activity: Activity?) {
-        super.onAttach(activity)
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
         try {
-            mCallbacks = activity as NavigationDrawerCallbacks?
+            mCallbacks = context as NavigationDrawerCallbacks
         } catch (e: ClassCastException) {
             throw ClassCastException("Activity must implement NavigationDrawerCallbacks.")
         }
@@ -199,16 +159,13 @@ class NavigationDrawerFragment : Fragment() {
         outState.putInt(STATE_SELECTED_POSITION, mCurrentSelectedPosition)
     }
 
-    override fun onConfigurationChanged(newConfig: Configuration?) {
-        super.onConfigurationChanged(newConfig!!)
-        // Forward the new configuration the drawer toggle component.
-        mDrawerToggle.onConfigurationChanged(newConfig)
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        mDrawerToggle?.onConfigurationChanged(newConfig)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater) {
-        // If the drawer is open, show the global app actions in the action bar. See also
-        // showGlobalContextActionBar, which controls the top-left area of the action bar.
-        if (mDrawerLayout != null && this.isDrawerOpen) {
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        if (mDrawerLayout != null && isDrawerOpen) {
             inflater.inflate(R.menu.global, menu)
             showGlobalContextActionBar()
         }
@@ -216,52 +173,35 @@ class NavigationDrawerFragment : Fragment() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (mDrawerToggle.onOptionsItemSelected(item)) {
+        if (mDrawerToggle?.onOptionsItemSelected(item) == true) {
             return true
         }
 
-        if (item.getItemId() == R.id.action_example) {
-            Toast.makeText(getActivity(), "Example action.", Toast.LENGTH_SHORT).show()
+        if (item.itemId == R.id.action_example) {
+            Toast.makeText(requireContext(), "Example action.", Toast.LENGTH_SHORT).show()
             return true
         }
 
         return super.onOptionsItemSelected(item)
     }
 
-    /**
-     * Per the navigation drawer design guidelines, updates the action bar to show the global app
-     * 'context', rather than just what's in the current screen.
-     */
     private fun showGlobalContextActionBar() {
-        val actionBar: ActionBar = this.actionBar
-        actionBar.setDisplayShowTitleEnabled(true)
-        actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_STANDARD)
-        actionBar.setTitle(R.string.app_name)
+        supportActionBar?.apply {
+            setDisplayShowTitleEnabled(true)
+            navigationMode = ActionBar.NAVIGATION_MODE_STANDARD
+            setTitle(R.string.app_name)
+        }
     }
 
-    private val actionBar: ActionBar
-        get() = getActivity().getActionBar()
+    private val supportActionBar: ActionBar?
+        get() = (requireActivity() as AppCompatActivity).supportActionBar
 
-    /**
-     * Callbacks interface that all activities using this fragment must implement.
-     */
     interface NavigationDrawerCallbacks {
-        /**
-         * Called when an item in the navigation drawer is selected.
-         */
         fun onNavigationDrawerItemSelected(position: Int)
     }
 
     companion object {
-        /**
-         * Remember the position of the selected item.
-         */
         private const val STATE_SELECTED_POSITION = "selected_navigation_drawer_position"
-
-        /**
-         * Per the design guidelines, you should show the drawer on launch until the user manually
-         * expands it. This shared preference tracks this.
-         */
         private const val PREF_USER_LEARNED_DRAWER = "navigation_drawer_learned"
     }
 }

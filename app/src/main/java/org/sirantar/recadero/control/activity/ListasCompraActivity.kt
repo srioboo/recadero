@@ -9,6 +9,7 @@ import android.widget.AdapterView.OnItemClickListener
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.drawerlayout.widget.DrawerLayout
@@ -39,15 +40,15 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
     private var mDrawerTitle: CharSequence? = null
     private var mTitle: CharSequence? = null
 
+    // Launcher moderno para resultados de actividades
+    private val activityLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        configurarInicializar()
+    }
+
     protected override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_listas_compra)
 
-        configurarInicializar()
-    }
-
-    protected override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
         configurarInicializar()
     }
 
@@ -86,12 +87,12 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
         
         mDrawerList.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, mMenuTitles)
 
-        mDrawerList.onItemClickListener = OnItemClickListener { parent, view, position, id ->
+        mDrawerList.onItemClickListener = OnItemClickListener { _, _, position, _ ->
             when (position) {
-                0 -> startActivityForResult(Intent(this, ProductSelectionActivity::class.java), REQ_CODE_ADD)
-                1 -> startActivityForResult(Intent(this, TiendasActivity::class.java), REQ_CODE_ALM)
-                2 -> startActivityForResult(Intent(this, ProductActivity::class.java), REQ_CODE_ADD)
-                3 -> startActivityForResult(Intent(this, RecaderoMainActivity::class.java), REQ_CODE_ADD)
+                0 -> activityLauncher.launch(Intent(this, ProductSelectionActivity::class.java))
+                1 -> activityLauncher.launch(Intent(this, TiendasActivity::class.java))
+                2 -> activityLauncher.launch(Intent(this, ProductActivity::class.java))
+                3 -> activityLauncher.launch(Intent(this, RecaderoMainActivity::class.java))
             }
             mDrawerLayout?.closeDrawers()
         }
@@ -114,7 +115,7 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
         }
 
         when (item.itemId) {
-            R.id.action_add -> startActivityForResult(Intent(this, ProductSelectionActivity::class.java), REQ_CODE_ADD)
+            R.id.action_add -> activityLauncher.launch(Intent(this, ProductSelectionActivity::class.java))
             R.id.action_archivar -> {
                 Toast.makeText(this, "Menu archivar selected", Toast.LENGTH_SHORT).show()
             }
@@ -187,8 +188,6 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
     }
 
     companion object {
-        private const val REQ_CODE_ADD = 0
-        private const val REQ_CODE_ALM = 1
         var lstProd: ListView? = null
         var productos: ArrayList<Productos?>? = null
     }

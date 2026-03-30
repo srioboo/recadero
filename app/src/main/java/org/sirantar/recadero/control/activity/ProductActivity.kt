@@ -1,238 +1,113 @@
 package org.sirantar.recadero.control.activity
 
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.Fragment
+import org.sirantar.recadero.R
+import org.sirantar.recadero.modelo.bean.Productos
+import org.sirantar.recadero.vistas.ProductSelectionFragment
+import org.sirantar.recadero.vistas.adapters.ListaProductosAdapter
+import org.sirantar.recadero.vistas.dialogs.DialogEditListaCompraRow
+import org.sirantar.recadero.vistas.dialogs.DialogModifyProduct
 
-class ProductActivity : android.app.Activity(), DialogModifyProductListener,
-    DialogEditListaCompraRowListener, OnNavigationListener {
-    //Objeto con los productos
-    var productos: java.util.ArrayList<Productos?>? = null
+/**
+ * Actividad moderna para la gestión de productos usando AndroidX
+ */
+class ProductActivity : AppCompatActivity(), DialogModifyProduct.DialogModifyProductListener,
+    DialogEditListaCompraRow.DialogEditListaCompraRowListener {
 
-    //adapter
+    var productos: ArrayList<Productos?>? = null
     private val adapter: ListaProductosAdapter? = null
 
-    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_product_selection)
 
-        // configuramos la action bar para mostrar una lista desplegable.
-        val actionBar: ActionBar? = getActionBar()
-        actionBar.setDisplayShowTitleEnabled(false)
-        actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_LIST)
-
-        // activamos regreso al home
-        actionBar.setDisplayHomeAsUpEnabled(true)
-
-        //obtener las tiendas para mostrarlas en el actionBar
-        val ITiendasDAO: ITiendasDAO = TiendasDAO(getBaseContext())
-        val tiendas: java.util.ArrayList<Tiendas> = ITiendasDAO.obtenerTiendas()
-        val listNombres: kotlin.collections.MutableList<kotlin.String?> =
-            java.util.ArrayList<kotlin.String?>()
-        for (tienda in tiendas) {
-            listNombres.add(tienda.getNombreTienda())
+        supportActionBar?.apply {
+            setDisplayHomeAsUpEnabled(true)
+            setDisplayShowTitleEnabled(true)
+            title = getString(R.string.title_add_product)
         }
-        val nombreTienda = listNombres.toTypedArray<kotlin.String?>()
 
-        // cofiguramos la lista deplegable en la action bar.
-        actionBar.setListNavigationCallbacks( // Esecificamos un SpinnerAdapter para rellenar la lista desplegable.
-            ArrayAdapter<kotlin.String?>(
-                actionBar.getThemedContext(),
-                android.R.layout.simple_list_item_1,
-                android.R.id.text1,
-                nombreTienda
-            ),
-            this
-        )
+        // Configuración de Fragmentos y ViewPager si es necesario
+        // En una versión moderna, usaríamos ViewPager2
     }
 
-    public override fun onRestoreInstanceState(savedInstanceState: android.os.Bundle) {
-        // Restore the previously serialized current dropdown position.
-        if (savedInstanceState.containsKey(ProductActivity.Companion.STATE_SELECTED_NAVIGATION_ITEM)) {
-            getActionBar()!!.setSelectedNavigationItem(
-                savedInstanceState.getInt(ProductActivity.Companion.STATE_SELECTED_NAVIGATION_ITEM)
-            )
-        }
-    }
-
-    public override fun onSaveInstanceState(outState: android.os.Bundle) {
-        // Serialize the current dropdown position.
-        outState.putInt(
-            ProductActivity.Companion.STATE_SELECTED_NAVIGATION_ITEM,
-            getActionBar()!!.getSelectedNavigationIndex()
-        )
-    }
-
-
-    override fun onCreateOptionsMenu(menu: android.view.Menu?): kotlin.Boolean {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.product_selection, menu)
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.product_selection, menu)
         return true
     }
 
-    override fun onOptionsItemSelected(item: android.view.MenuItem): kotlin.Boolean {
-        when (item.getItemId()) {
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
             R.id.action_add_new -> {
-                // Lanzamos el dialogo de modificación de productos
-                val dialog: DialogModifyProduct = DialogModifyProduct()
-                dialog.show(getFragmentManager(), "DialogModifyProduct")
+                val dialog = DialogModifyProduct()
+                dialog.show(supportFragmentManager, "DialogModifyProduct")
+                true
             }
-
-            R.id.action_add_to_list -> {}
             android.R.id.home -> {
-                setResult(0)
-                this.finish()
+                finish()
+                true
             }
-
-            else -> {}
+            else -> super.onOptionsItemSelected(item)
         }
-
-
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
-        /*int id = item.getItemId();
-        if (id == R.id.action_settings) {
-            return true;
-        }*/
-        return super.onOptionsItemSelected(item)
     }
 
-    override fun onNavigationItemSelected(position: kotlin.Int, id: kotlin.Long): kotlin.Boolean {
-        // When the given dropdown item is selected, show its contents in the
-        // container view.
-        getFragmentManager().beginTransaction()
-            .replace(
-                R.id.listaProdSelc,
-                org.sirantar.recadero.control.activity.ProductActivity.PlaceholderFragment.Companion.newInstance(
-                    position + 1
-                )
-            )
-            .commit()
-        return true
+    override fun onDialogPositiveClickEdit(dialog: DialogFragment?, idProducto: Int, nombre: String?, precio: Double) {
+        // Implementación pendiente
     }
 
-    override fun onDialogPositiveClickEdit(
-        dialog: DialogFragment?,
-        idProducto: kotlin.Int,
-        nombre: kotlin.String?,
-        precio: kotlin.Double
-    ) {
-        // TODO
+    override fun onDialogPositiveClickDelete(dialog: DialogFragment?, idProducto: Int) {
+        // Implementación pendiente
     }
 
-    override fun onDialogPositiveClickDelete(dialog: DialogFragment?, idProducto: kotlin.Int) {
-        // TODO
+    override fun onCreateProduct(dialog: DialogFragment?, nombreProducto: String?, precio: Double) {
+        // Implementación pendiente
     }
 
-    override fun onCreateProduct(
-        dialog: DialogFragment?,
-        nombreProducto: kotlin.String?,
-        precio: kotlin.Double
-    ) {
-        // TODO
+    override fun onEditProduct(dialog: DialogFragment?, idProducto: Int, nombre: String?, precio: Double) {
+        // Implementación pendiente
     }
 
-    override fun onEditProduct(
-        dialog: DialogFragment?,
-        idProducto: kotlin.Int,
-        nombre: kotlin.String?,
-        precio: kotlin.Double
-    ) {
-        // TODO
-    }
-
-    /**
-     * A placeholder fragment containing a simple view.
-     */
-    class PlaceholderFragment : android.app.Fragment() {
+    class PlaceholderFragment : Fragment() {
         override fun onCreateView(
-            inflater: LayoutInflater, container: android.view.ViewGroup?,
-            savedInstanceState: android.os.Bundle?
-        ): android.view.View {
-            val rootView: android.view.View =
-                inflater.inflate(R.layout.fragment_product_selection, container, false)
+            inflater: LayoutInflater, container: ViewGroup?,
+            savedInstanceState: Bundle?
+        ): View? {
+            val rootView = inflater.inflate(R.layout.fragment_product_selection, container, false)
+            val fragment = ProductSelectionFragment()
+            fragment.createData(requireContext())
 
-            //TODO apaño temporal, añado un product seleccion fragment para envitar meter
-            // mas metodos de la cuenta
-            val fragment: ProductSelectionFragment = ProductSelectionFragment()
-
-            //TODO, aqui rellenamos los datos del fragmento
-            //obtenemos los datos de productos
-            fragment.createData(rootView.getContext())
-
-            // modificacion de la lista para que tenga checkbox
-            val lstProd =
-                rootView.findViewById<android.view.View?>(R.id.listaProdSelc) as android.widget.ListView?
-
-            // TODO anadir adaptador creamos el listadapter complejo y añadimos los productos
-            /*setAdapter(new ListaProductosAdapter(
-                    rootView.getContext(), productos));
-
-            // incluimos el adaptador en nuestra lista
-            lstProd.setAdapter(getAdapter());*/
-
-            //
-            val campoBusqueda: EditText =
-                rootView.findViewById<android.view.View?>(R.id.inputSearch) as EditText
-
-            /**
-             * Enabling Search Filter
-             */
+            val campoBusqueda = rootView.findViewById<EditText>(R.id.inputSearch)
             campoBusqueda.addTextChangedListener(object : TextWatcher {
-                override fun onTextChanged(
-                    cs: kotlin.CharSequence?,
-                    arg1: kotlin.Int,
-                    arg2: kotlin.Int,
-                    arg3: kotlin.Int
-                ) {
-                    // When user changed the Text
-                    // TODO SRN corregir   ProductSelectionFragment.this.adapter.getFilter().filter(cs);
+                override fun onTextChanged(cs: CharSequence?, arg1: Int, arg2: Int, arg3: Int) {
+                    // Implementar filtro
                 }
-
-                override fun beforeTextChanged(
-                    arg0: kotlin.CharSequence?, arg1: kotlin.Int, arg2: kotlin.Int,
-                    arg3: kotlin.Int
-                ) {
-                    // TODO Auto-generated method stub
-                }
-
-                override fun afterTextChanged(arg0: Editable?) {
-                    // TODO Auto-generated method stub
-                }
+                override fun beforeTextChanged(arg0: CharSequence?, arg1: Int, arg2: Int, arg3: Int) {}
+                override fun afterTextChanged(arg0: Editable?) {}
             })
 
             return rootView
         }
 
         companion object {
-            /**
-             * The fragment argument representing the section number for this
-             * fragment.
-             */
             private const val ARG_SECTION_NUMBER = "section_number"
-
-            /**
-             * Returns a new instance of this fragment for the given section
-             * number.
-             */
-            fun newInstance(sectionNumber: kotlin.Int): org.sirantar.recadero.control.activity.ProductActivity.PlaceholderFragment {
-                val fragment =
-                    org.sirantar.recadero.control.activity.ProductActivity.PlaceholderFragment()
-                val args = android.os.Bundle()
-                args.putInt(
-                    org.sirantar.recadero.control.activity.ProductActivity.PlaceholderFragment.Companion.ARG_SECTION_NUMBER,
-                    sectionNumber
-                )
-                fragment.setArguments(args)
+            fun newInstance(sectionNumber: Int): PlaceholderFragment {
+                val fragment = PlaceholderFragment()
+                val args = Bundle()
+                args.putInt(ARG_SECTION_NUMBER, sectionNumber)
+                fragment.arguments = args
                 return fragment
             }
         }
-    }
-
-    companion object {
-        /**
-         * The serialization (saved instance state) Bundle key representing the
-         * current dropdown position.
-         */
-        private const val STATE_SELECTED_NAVIGATION_ITEM = "selected_navigation_item"
     }
 }

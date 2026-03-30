@@ -5,7 +5,6 @@ import android.view.View
 import android.widget.TextView
 import org.sirantar.recadero.R
 import org.sirantar.recadero.modelo.bean.Productos
-import org.sirantar.recadero.modelo.db.ProductoDAO
 import java.math.BigDecimal
 
 /**
