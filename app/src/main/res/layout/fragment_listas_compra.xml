@@ -4,17 +4,17 @@
     android:layout_width="fill_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ListasCompraActivity$DummySectionFragment">
+    tools:context=".control.activity.ListasCompraActivity$DummySectionFragment">
 
 
     <TextView
         android:layout_width="fill_parent"
         android:layout_height="fill_parent"
         android:textAppearance="?android:attr/textAppearanceLarge"
-        android:text="Lista Vacia, pulse en el botón de añadir para llenar la lista"
+        android:text="@string/lista_vacia_pulse_en_el_bot_n_de_a_adir_para_llenar_la_lista"
         android:id="@android:id/empty"
         android:gravity="center_vertical|center_horizontal"
-        android:textSize="30dp" />
+        android:textSize="30sp" />
 
     <ExpandableListView
         android:id="@+id/listaCompraExp"
@@ -24,7 +24,7 @@
         android:dividerHeight="2dp"
         android:footerDividersEnabled="true"
         android:headerDividersEnabled="true"
-        android:isScrollContainer="true"></ExpandableListView>
+        android:isScrollContainer="true" />
 
     <RelativeLayout
         android:id="@+id/contenedor_info_total"
@@ -45,8 +45,8 @@
             style="@style/textosInfoPend"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_alignParentLeft="true"
-            android:layout_toLeftOf="@+id/centro"
+            android:layout_alignParentStart="true"
+            android:layout_toStartOf="@+id/centro"
             android:text="@string/gasto_total_value" />
 
         <TextView
@@ -54,8 +54,8 @@
             style="@style/textosInfoComp"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_alignParentRight="true"
-            android:layout_toRightOf="@+id/centro"
+            android:layout_alignParentEnd="true"
+            android:layout_toEndOf="@+id/centro"
             android:text="@string/calculado_total_value" />
 
         <TextView
@@ -63,7 +63,7 @@
             style="@style/textosInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentLeft="true"
+            android:layout_alignParentStart="true"
             android:layout_alignParentTop="true"
             android:text="@string/label_previsto" />
 
@@ -73,7 +73,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
-            android:layout_toRightOf="@+id/gasto_previsto"
+            android:layout_toEndOf="@+id/gasto_previsto"
             android:text="@string/label_total" />
 
     </RelativeLayout>

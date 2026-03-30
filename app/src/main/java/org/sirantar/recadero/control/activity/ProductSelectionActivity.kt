@@ -16,7 +16,6 @@ import androidx.viewpager.widget.ViewPager
 import org.sirantar.recadero.R
 import org.sirantar.recadero.modelo.bean.Productos
 import org.sirantar.recadero.modelo.db.ListaCompraRepository
-import org.sirantar.recadero.modelo.db.ProductoEntity
 import org.sirantar.recadero.modelo.db.ProductoRepository
 import org.sirantar.recadero.vistas.ProductSelectionFragment
 import org.sirantar.recadero.vistas.dialogs.DialogEditListaCompraRow.DialogEditListaCompraRowListener

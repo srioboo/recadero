@@ -1,4 +1,5 @@
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <!-- SRN comentado hasta implementacion item
         android:id="@+id/action_settings"
@@ -11,14 +12,14 @@
         android:id="@+id/action_add_new"
         android:icon="@android:drawable/ic_menu_add"
         android:orderInCategory="100"
-        android:showAsAction="always"
-        android:title="@string/add_product" />
+        android:title="@string/add_product"
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_add_to_list"
         android:icon="@android:drawable/ic_menu_save"
         android:orderInCategory="100"
-        android:showAsAction="always"
-        android:title="@string/add_to_list" />
+        android:title="@string/add_to_list"
+        app:showAsAction="always" />
 
 </menu>

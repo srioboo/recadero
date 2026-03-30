@@ -9,7 +9,7 @@
         style="@style/row_cantidad_comp"
         android:layout_width="wrap_content"
         android:layout_height="40dp"
-        android:text="1"
+        android:text="@string/_1"
         android:textAlignment="textEnd" />
 
     <TextView
@@ -18,9 +18,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:layout_marginLeft="5dp"
-        android:layout_toRightOf="@+id/cantidad"
-        android:text="Nombre producto" />
+        android:layout_marginStart="5dp"
+        android:layout_toEndOf="@+id/cantidad"
+        android:text="@string/nombre_producto" />
 
     <TextView
         android:id="@+id/precio_producto"
@@ -28,10 +28,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@+id/nombre"
-        android:layout_marginLeft="5dp"
-        android:layout_toRightOf="@+id/cantidad"
+        android:layout_marginStart="5dp"
+        android:layout_toEndOf="@+id/cantidad"
         android:singleLine="true"
-        android:text="precio" />
+        android:text="@string/precio" />
 
     <!-- ImageButton
         android:id="@+id/edit_lista_row"

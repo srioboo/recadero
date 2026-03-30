@@ -15,8 +15,8 @@
         android:id="@+id/textNomProd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:text="Nombre del Producto"
+        android:layout_alignParentStart="true"
+        android:text="@string/nombre_del_producto"
         android:textAppearance="?android:attr/textAppearanceMedium" />
 
     <!-- SRN comentado temporal hasta implementacionSpinner

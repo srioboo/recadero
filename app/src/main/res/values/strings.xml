@@ -54,5 +54,11 @@
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="action_example">Example action</string>
+    <string name="nombre_del_producto">Nombre del Producto</string>
+    <string name="lista_vacia_pulse_en_el_bot_n_de_a_adir_para_llenar_la_lista">Lista Vacia, pulse en el botón de añadir para llenar la lista</string>
+    <string name="_1">1</string>
+    <string name="nombre_producto">Nombre producto</string>
+    <string name="precio">precio</string>
+    <string name="more">More</string>
 
 </resources>
