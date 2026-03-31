@@ -13,7 +13,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.ListView
 import android.widget.Toast
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -21,6 +20,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.RecyclerView
 import org.sirantar.recadero.R
 
 /**
@@ -31,7 +31,7 @@ class NavigationDrawerFragment : Fragment() {
     private var mCallbacks: NavigationDrawerCallbacks? = null
     private var mDrawerToggle: ActionBarDrawerToggle? = null
     private var mDrawerLayout: DrawerLayout? = null
-    private var mDrawerListView: ListView? = null
+    private var mDrawerRecyclerView: RecyclerView? = null
     private var mFragmentContainerView: View? = null
 
     private var mCurrentSelectedPosition = 0
@@ -61,11 +61,12 @@ class NavigationDrawerFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        mDrawerListView = inflater.inflate(
+        mDrawerRecyclerView = inflater.inflate(
             R.layout.fragment_navigation_drawer, container, false
-        ) as ListView?
-        
-        mDrawerListView?.apply {
+        ) as RecyclerView?
+
+        mDrawerRecyclerView?.apply {
+            /* TODO: revisar
             onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
                 selectItem(position)
             }
@@ -80,9 +81,9 @@ class NavigationDrawerFragment : Fragment() {
                     getString(R.string.title_section3)
                 )
             )
-            setItemChecked(mCurrentSelectedPosition, true)
+            setItemChecked(mCurrentSelectedPosition, true)*/
         }
-        return mDrawerListView
+        return mDrawerRecyclerView
     }
 
     val isDrawerOpen: Boolean
@@ -135,7 +136,7 @@ class NavigationDrawerFragment : Fragment() {
 
     private fun selectItem(position: Int) {
         mCurrentSelectedPosition = position
-        mDrawerListView?.setItemChecked(position, true)
+        mDrawerRecyclerView?.isSelected // .setItemChecked(position, true)
         mDrawerLayout?.closeDrawer(mFragmentContainerView!!)
         mCallbacks?.onNavigationDrawerItemSelected(position)
     }
