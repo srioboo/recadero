@@ -279,7 +279,7 @@ import androidx.viewpager2.widget.ViewPager2
 import androidx.appcompat.app.ActionBarDrawerToggle
 ```
 
-#### Paso 13: Convertir todas las demás Activities
+#### Paso 13: Convertir todas las demás Activities - DONE
 Repetir proceso con:
 - `ProductActivity.java`
 - `ProductSelectionActivity.java`
@@ -289,7 +289,7 @@ Repetir proceso con:
 
 ### Dia 11-12: Convertir Fragments
 
-#### Paso 14: Convertir ListaCompraFragment.java
+#### Paso 14: Convertir ListaCompraFragment.java - DONE
 1. Convertir a Kotlin automáticamente
 2. Implementar ViewBinding
 3. Usar lifecycleScope para coroutines
@@ -310,7 +310,7 @@ private val binding get() = _binding!!
 binding.listView  // Ya type-safe
 ```
 
-#### Paso 15: Convertir Adapters
+#### Paso 15: Convertir Adapters - DONE
 - `ListaProductosAdapter.java` → `ProductoAdapter.kt`
 - `ComplexExpandableListAdapter.java` → `ComplexListAdapter.kt`
 

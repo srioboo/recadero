@@ -85,7 +85,7 @@ class ProductActivity : AppCompatActivity(), DialogModifyProduct.DialogModifyPro
         ): View? {
             val rootView = inflater.inflate(R.layout.fragment_product_selection, container, false)
             val fragment = ProductSelectionFragment()
-            fragment.createData(requireContext())
+            fragment.loadData(requireContext()) // Cargar datos desde el repositorio
 
             val campoBusqueda = rootView.findViewById<EditText>(R.id.inputSearch)
             campoBusqueda.addTextChangedListener(object : TextWatcher {

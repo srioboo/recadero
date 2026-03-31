@@ -60,7 +60,7 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         val lstCompMng: ListaCompraRepository = ListaCompraRepository()
 
         fragment?.productos?.forEach { producto ->
-            if (producto?.isSelected == true) {
+            if (producto.isSelected) {
                 /* TODO: change methods for dababase tasks
                 val cantidad = lstCompMng.cantidadProductoEnLista(producto)
                 if (cantidad <= 0) {

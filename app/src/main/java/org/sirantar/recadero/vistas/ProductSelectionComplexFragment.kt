@@ -1,5 +1,9 @@
 package org.sirantar.recadero.vistas
 
+import android.content.Context
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.launch
 import org.sirantar.recadero.modelo.bean.Productos
 import org.sirantar.recadero.modelo.db.ProductoRepository
 
@@ -9,27 +13,35 @@ class ProductSelectionComplexFragment : ProductSelectionFragment() {
      * 
      * @param context
      */
-    override fun createData(context: android.content.Context?) {
+    override fun createData(context: Context) {
         // obtener productos desde base de datos
+        val prodManager = ProductoRepository()
 
-        val prodManager: ProductoRepository = ProductoRepository()
-
-        //SRN prodManager.open();
-        try {
-            if (productos != null) {
-                // productos.clear()
-                // TODO FIX val newProductos: java.util.ArrayList<Productos?>? = prodManager
-                //    .obtenerProductosOrdenados(RecaderoContract.ProductosEntry.COLUMN_PROD_NOM_PROD)
-                //productos.addAll(newProductos);
-            } else {
-                productos = java.util.ArrayList<Productos?>()
-                //	.obtenerProductosOrdenados(RecaderoSQLHelper.COLUMN_PROD_NOM_PROD);
+        lifecycleScope.launch {
+            try {
+                // Obtenemos el primer valor del Flow de productos
+                val entities = prodManager.getAllProductos().firstOrNull()
+                
+                if (entities != null) {
+                    // Mapeamos de ProductoEntity (Base de datos) a Productos (Modelo de vista)
+                    // Esto resuelve el error de tipo y asegura que la lista no contenga nulos
+                    productos = entities.map { entity ->
+                        Productos(
+                            id = entity.id.toInt(),
+                            nombreProducto = entity.nombre,
+                            precio = entity.precio,
+                            fechaCaducidad = entity.fechaCaducidad,
+                            tienda = entity.tienda.toIntOrNull() ?: 0,
+                            marca = entity.marca.toIntOrNull() ?: 0,
+                            isSelected = entity.seleccionado
+                        )
+                    }
+                    // Actualizamos el adaptador con los nuevos datos
+                    getAdapter()?.submitList(productos)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-        } catch (e: android.database.SQLException) {
-            // TODO Auto-generated catch block
-            e.printStackTrace()
-        } finally {
-            // TODO UNNecesary: prodManager.close()
         }
     }
 }

@@ -1,7 +1,6 @@
 package org.sirantar.recadero.vistas
 
 import android.content.Context
-import android.database.SQLException
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -9,24 +8,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
-import android.widget.ListView
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.RecyclerView
 import org.sirantar.recadero.modelo.bean.Productos
 import org.sirantar.recadero.vistas.adapters.ListaProductosAdapter
 import org.sirantar.recadero.R
 import org.sirantar.recadero.modelo.db.ProductoRepository
 
-
 /**
- * A dummy fragment representing a section of the app, but that simply
- * displays dummy text.
+ * Fragmento para la selección de productos.
  */
-open class ProductSelectionFragment  //public int pos;
-    : Fragment() {
-    //Objeto con los productos
-    var productos: ArrayList<Productos?>? = null
+open class ProductSelectionFragment : Fragment() {
+    
+    // Lista completa de productos
+    var productos: List<Productos> = emptyList()
 
-    //adapter
+    // Adapter
     private var adapter: ListaProductosAdapter? = null
 
     override fun onCreateView(
@@ -37,97 +34,64 @@ open class ProductSelectionFragment  //public int pos;
             R.layout.fragment_product_selection, container, false
         )
 
-        //obtenemos los datos de productos
-        createData(rootView.getContext())
+        // Inicializar RecyclerView
+        val recyclerView = rootView.findViewById<RecyclerView>(R.id.listaProdSelc)
+        adapter = ListaProductosAdapter()
+        recyclerView.adapter = adapter
 
-        // modificacion de la lista para que tenga checkbox
-        val lstProd = rootView.findViewById<View?>(R.id.listaProdSelc) as ListView
+        // Cargar datos
+        loadData(rootView.context)
 
-        // creamos el listadapter complejo y añadimos los productos
-        setAdapter(
-            ListaProductosAdapter(
-                rootView.getContext(), productos as ArrayList<Productos>
-            )
-        )
-
-        // incluimos el adaptador en nuestra lista
-        lstProd.setAdapter(getAdapter())
-
-        //
-        val campoBusqueda: EditText = rootView.findViewById<View?>(R.id.inputSearch) as EditText
-
-        /**
-         * Enabling Search Filter
-         */
+        // Configurar búsqueda
+        val campoBusqueda: EditText = rootView.findViewById(R.id.inputSearch)
         campoBusqueda.addTextChangedListener(object : TextWatcher {
-            override fun onTextChanged(cs: CharSequence?, arg1: Int, arg2: Int, arg3: Int) {
-                // When user changed the Text
-                adapter?.getFilter()?.filter(cs)
+            override fun onTextChanged(cs: CharSequence?, start: Int, before: Int, count: Int) {
+                filter(cs.toString())
             }
 
-            override fun beforeTextChanged(
-                arg0: CharSequence?, arg1: Int, arg2: Int,
-                arg3: Int
-            ) {
-                // TODO Auto-generated method stub
-            }
-
-            override fun afterTextChanged(arg0: Editable?) {
-                // TODO Auto-generated method stub
-            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun afterTextChanged(s: Editable?) {}
         })
 
         return rootView
     }
 
     /**
-     * Obtención datos de la base de datos
-     * 
-     * @param context
+     * Filtra la lista de productos basándose en el texto de búsqueda.
      */
-    open fun createData(context: Context?) {
-        // obtener productos desde base de datos
-
-        val prodManager: ProductoRepository = ProductoRepository()
-
-        //SRN prodManager.open();
-        try {
-            if (productos != null) {
-                productos!!.clear()
-                // TODO FIX: val newProductos: ArrayList<Productos?> = prodManager
-                //    .obtenerProductosOrdenados(RecaderoContract.ProductosEntry.COLUMN_PROD_NOM_PROD)
-                // productos!!.addAll(newProductos)
-            } else {
-                // TODO FIX: productos = prodManager
-                //    .obtenerProductosOrdenados(RecaderoContract.ProductosEntry.COLUMN_PROD_NOM_PROD)
-            }
-        } catch (e: SQLException) {
-            // TODO Auto-generated catch block
-            e.printStackTrace()
-        } finally {
-            // TODO FIX prodManager.close()
+    private fun filter(query: String) {
+        val filteredList = if (query.isEmpty()) {
+            productos
+        } else {
+            productos.filter { it.nombreProducto?.contains(query, ignoreCase = true) == true }
         }
+        adapter?.submitList(filteredList)
+    }
+
+    /**
+     * Obtención de datos (Simulada por ahora, integrando con Repositorio pronto)
+     */
+    open fun loadData(context: Context) {
+        // TODO: Obtener productos desde el repositorio usando Coroutines/Flow
+        // Por ahora, si 'productos' estuviera poblado, lo enviamos al adapter
+        adapter?.submitList(productos)
+    }
+
+    open fun createData(context: Context) {
+        loadData(context)
     }
 
     fun getAdapter(): ListaProductosAdapter? {
         return adapter
     }
 
-    fun setAdapter(adapter: ListaProductosAdapter) {
-        this.adapter = adapter
-    }
-
     companion object {
-        /**
-         * The fragment argument representing the section number for this
-         * fragment.
-         */
         const val ARG_SECTION_NUMBER: String = "section_number"
         fun newInstance(sectionNumber: Int): ProductSelectionFragment {
             val fragment = ProductSelectionFragment()
             val args = Bundle()
             args.putInt(ARG_SECTION_NUMBER, sectionNumber)
-            fragment.setArguments(args)
+            fragment.arguments = args
             return fragment
         }
     }
