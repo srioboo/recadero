@@ -4,7 +4,7 @@
     android:layout_height="match_parent">
     <!-- The main content view -->
 
-    <androidx.viewpager.widget.ViewPager
+    <androidx.viewpager2.widget.ViewPager2
         xmlns:tools="http://schemas.android.com/tools"
         android:id="@+id/pager"
         android:layout_width="match_parent"
@@ -12,7 +12,7 @@
         tools:context=".ListasCompraActivity" />
 
     <!-- The navigation drawer -->
-    <ListView
+    <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/left_drawer"
         android:layout_width="240dp"
         android:layout_height="match_parent"

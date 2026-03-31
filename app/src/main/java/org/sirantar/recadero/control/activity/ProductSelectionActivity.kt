@@ -115,7 +115,7 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         nombre: String?,
         precio: Double
     ) {
-        TODO("Not yet implemented")
+        // TODO("Not yet implemented")
         val prodMng: ProductoRepository = ProductoRepository()
         try {
             // TODO: upgrade prodMng.modificaProducto(idProducto.toString(), nombre, precio)
@@ -149,7 +149,7 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         dialog: DialogFragment?,
         idProducto: Int
     ) {
-        TODO("Not yet implemented")
+        // TODO("Not yet implemented")
         val proMng: ProductoRepository = ProductoRepository() // ProductosDAO(this)
         try {
             // TODO: modify - var producto = proMng.getProductoById(idProducto)

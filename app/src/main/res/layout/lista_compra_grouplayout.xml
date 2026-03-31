@@ -12,20 +12,27 @@
     android:textSize="14sp"
     android:textStyle="bold"
     style="@style/lst_cabecera" /-->
+<layout xmlns:tools="http://schemas.android.com/tools">
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="10dp">
+    <data>
+        <variable name="viewModel" type="org.sirantar.recadero.control.activity.ListasCompraActivity" />
+    </data>
 
-
-    <TextView
-        android:id="@+id/lblListHeader"
-        style="@style/lst_cabecera"
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="?android:attr/expandableListPreferredItemPaddingLeft" />
+        android:orientation="vertical"
+        android:padding="10dp">
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/lblListHeader"
+            style="@style/lst_cabecera"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="?android:attr/expandableListPreferredItemPaddingLeft"
+            tools:ignore="RtlSymmetry" />
+
+    </LinearLayout>
+
+</layout>
  

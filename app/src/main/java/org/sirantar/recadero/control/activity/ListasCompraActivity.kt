@@ -15,9 +15,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentPagerAdapter
-import androidx.viewpager.widget.ViewPager
+import androidx.viewpager2.adapter.FragmentStateAdapter
+import androidx.viewpager2.widget.ViewPager2
 import org.sirantar.recadero.R
 import org.sirantar.recadero.modelo.bean.Productos
 import org.sirantar.recadero.utils.Utils
@@ -33,7 +32,7 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
 
     private var fragment: ListaCompraFragment? = null
     var mSectionsPagerAdapter: SectionsPagerAdapter? = null
-    private var mViewPager: ViewPager? = null
+    private var mViewPager: ViewPager2? = null
 
     private var mDrawerLayout: DrawerLayout? = null
     private var mDrawerToggle: ActionBarDrawerToggle? = null
@@ -99,7 +98,7 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
 
         mDrawerLayout?.addDrawerListener(mDrawerToggle!!)
 
-        mSectionsPagerAdapter = SectionsPagerAdapter(supportFragmentManager)
+        mSectionsPagerAdapter = SectionsPagerAdapter(this)
         mViewPager = findViewById(R.id.pager)
         mViewPager?.adapter = mSectionsPagerAdapter
     }
@@ -177,22 +176,14 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
         actualizarLista()
     }
 
-    inner class SectionsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
-        override fun getItem(position: Int): Fragment {
+    inner class SectionsPagerAdapter(activity: AppCompatActivity) : FragmentStateAdapter(activity) {
+        override fun createFragment(position: Int): Fragment {
             val frag = ListaCompraFragment()
             fragment = frag
             return frag
         }
 
-        override fun getCount(): Int = 1
-
-        override fun getPageTitle(position: Int): CharSequence? {
-            return when (position) {
-                0 -> getString(R.string.title_section1).uppercase()
-                1 -> getString(R.string.title_section2).uppercase()
-                else -> null
-            }
-        }
+        override fun getItemCount(): Int = 1
     }
 
     companion object {

@@ -1,28 +1,34 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/LinearLayout1"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".vistas.ProductSelectionFragment">
+<layout xmlns:tools="http://schemas.android.com/tools">
 
+    <data>
+        <variable name="viewModel" type="org.sirantar.recadero.control.activity.ProductSelectionActivity" />
+    </data>
 
-    <!-- Editext for Search -->
-    <EditText
-        android:id="@+id/inputSearch"
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/LinearLayout1"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:autofillHints=""
-        android:hint="@string/str_buscar_productos"
-        android:inputType="textVisiblePassword" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        tools:context=".vistas.ProductSelectionFragment">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/listaProdSelc"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        tools:listitem="@layout/productos_rowlayout" />
 
-</LinearLayout>
+        <!-- Editext for Search -->
+        <EditText
+            android:id="@+id/inputSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/str_buscar_productos"
+            android:inputType="textVisiblePassword" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaProdSelc"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/productos_rowlayout" />
+
+    </LinearLayout>
+</layout>

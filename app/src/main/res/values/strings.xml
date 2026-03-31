@@ -60,5 +60,7 @@
     <string name="nombre_producto">Nombre producto</string>
     <string name="precio">precio</string>
     <string name="more">More</string>
+    <string name="introduzca_un_nombre">Introduzca un nombre</string>
+    <string name="_0_0">0.0</string>
 
 </resources>

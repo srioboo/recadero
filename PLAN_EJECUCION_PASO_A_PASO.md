@@ -322,12 +322,12 @@ Cambiar de ArrayAdapter/BaseAdapter → ListAdapter con DiffUtil
 
 ### Día 13-14: Crear ViewModels
 
-#### Paso 16: ProductoViewModel
+#### Paso 16: ProductoViewModel - IN PROCESS
 Crear: `app/src/main/java/org/sirantar/recadero/control/viewmodel/ProductoViewModel.kt`
 
 Copiar de `EJEMPLOS_VIEWMODEL.kt`
 
-#### Paso 17: ListaCompraViewModel
+#### Paso 17: ListaCompraViewModel - IN PROCESS
 Crear: `app/src/main/java/org/sirantar/recadero/control/viewmodel/ListaCompraViewModel.kt`
 
 ### Día 15-16: Modernizar Layouts
@@ -357,8 +357,8 @@ Para cada layout (`activity_*.xml` y `fragment_*.xml`):
 ```
 
 2. Reemplazar views deprecadas:
-   - `ListView` → `RecyclerView`
-   - `android.support.v4.view.ViewPager` → `androidx.viewpager2.widget.ViewPager2`
+   - `ListView` → `RecyclerView` - DONE
+   - `android.support.v4.view.ViewPager` → `androidx.viewpager2.widget.ViewPager2` - DONE
 
 ### Día 17: Testes e Integración
 
@@ -448,9 +448,9 @@ Archivo generado: `app/build/outputs/apk/release/app-release.apk`
 ## Checklist Final
 
 ### Antes de mergear a main:
-- [ ] Gradle sincroniza sin errores
+- [X] Gradle sincroniza sin errores
 - [ ] Proyecto compila sin warnings
-- [ ] Todos los archivos convertidos a Kotlin
+- [X] Todos los archivos convertidos a Kotlin
 - [ ] Tests unitarios pasando (>80% cobertura)
 - [ ] Tests UI pasando
 - [ ] APK generado sin errores
