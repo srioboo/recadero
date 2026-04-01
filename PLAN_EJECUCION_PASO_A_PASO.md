@@ -449,7 +449,7 @@ Archivo generado: `app/build/outputs/apk/release/app-release.apk`
 
 ### Antes de mergear a main:
 - [X] Gradle sincroniza sin errores
-- [ ] Proyecto compila sin warnings
+- [ ] Proyecto compila sin warnings - only on
 - [X] Todos los archivos convertidos a Kotlin
 - [ ] Tests unitarios pasando (>80% cobertura)
 - [ ] Tests UI pasando
