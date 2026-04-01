@@ -22,25 +22,25 @@ Este proyecto utiliza **Gradle KTS** (Kotlin Script) para la gestión de la cons
 
 ---
 
-## 🧪 Testing
-
-La aplicación cuenta con una suite de pruebas dividida en dos categorías:
+## 🧪 Testing y Calidad
 
 ### 1. Tests Unitarios (Lógica de Negocio)
 Ejecutan en la JVM de tu ordenador. Validan los ViewModels y la lógica sin necesidad de emulador.
-- **Ubicación:** `app/src/test/java/org/sirantar/recadero/control/viewmodel/`
-- **Comando:**
-  ```bash
-  ./gradlew test
-  ```
+- **Comando:** `./gradlew test`
 
 ### 2. Tests de Integración (Base de Datos)
 Ejecutan en un dispositivo físico o emulador. Validan la persistencia en Room y relaciones de BD.
-- **Ubicación:** `app/src/androidTest/java/org/sirantar/recadero/modelo/db/`
-- **Comando:**
+- **Comando:** `./gradlew connectedAndroidTest`
+
+### 3. Linting y Análisis Estático
+El proyecto utiliza **Android Lint** para asegurar la calidad del código, detectar recursos no usados y problemas de rendimiento o seguridad.
+
+- **Ejecutar Lint:**
   ```bash
-  ./gradlew connectedAndroidTest
+  ./gradlew lint
   ```
+- **Reportes:** Tras la ejecución, encontrarás un reporte detallado en formato HTML en:
+  `app/build/reports/lint-results-debug.html`
 
 ---
 
