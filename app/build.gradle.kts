@@ -67,7 +67,12 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     ksp(libs.androidx.room.compiler)
 
+    // Testing
     testImplementation(libs.junit)
+    testImplementation("io.mockk:mockk:1.14.9")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
