@@ -48,7 +48,7 @@ class DialogEditListaCompraRow : DialogFragment() {
         // Obtenemos los datos de identificación del producto
         val bun = this.getArguments()
         idProducto = bun!!.getInt(Productos.idProducto)
-        nombre = bun.getString(Productos.NOMBRE_PRODUCTO)
+        nombre = bun.getString(Productos.nombreProducto)
         cantidad = bun.getString(Productos.cantidadProducto)
         precio = bun.getDouble(Productos.precioProducto)
 

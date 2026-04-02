@@ -43,7 +43,7 @@ class ListaProductosAdapter : ListAdapter<Productos, ListaProductosAdapter.Produ
                     val dialogEdit = DialogEditListaCompraRow()
                     val args =
                         Bundle().apply {
-                            putString(Productos.NOMBRE_PRODUCTO, prod.nombreProducto)
+                            putString(Productos.nombreProducto, prod.nombreProducto)
                             putDouble(Productos.precioProducto, prod.precio?.toDouble() ?: 0.0)
                             putInt(Productos.idProducto, prod.id)
                         }

@@ -50,7 +50,7 @@ class DialogModifyProduct : DialogFragment() {
 
             situacion = 0
         } else { // si tenemos modificamos producto
-            nombreProducto = bun.getString(Productos.NOMBRE_PRODUCTO)
+            nombreProducto = bun.getString(Productos.nombreProducto)
             precioProducto = bun.getDouble(Productos.precioProducto)
             idProducto = bun.getInt(Productos.idProducto)
 

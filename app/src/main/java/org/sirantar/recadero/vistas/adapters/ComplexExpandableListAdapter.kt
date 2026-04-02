@@ -213,7 +213,7 @@ class ComplexExpandableListAdapter : BaseExpandableListAdapter {
                     val nombre = child.nombreProducto
 
                     val args = Bundle()
-                    args.putString(Productos.NOMBRE_PRODUCTO, nombre)
+                    args.putString(Productos.nombreProducto, nombre)
                     args.putDouble(Productos.precioProducto, cantidad!!.toDouble())
                     args.putInt(Productos.idProducto, idProducto)
                     dialogEdit.setArguments(args)
