@@ -47,10 +47,10 @@ class DialogEditListaCompraRow : DialogFragment() {
 
         // Obtenemos los datos de identificación del producto
         val bun = this.getArguments()
-        idProducto = bun!!.getInt(Productos.ID_PRODUCTO)
+        idProducto = bun!!.getInt(Productos.idProducto)
         nombre = bun.getString(Productos.NOMBRE_PRODUCTO)
-        cantidad = bun.getString(Productos.CANTIDAD_PRODUCTO)
-        precio = bun.getDouble(Productos.PRECIO_PRODUCTO)
+        cantidad = bun.getString(Productos.cantidadProducto)
+        precio = bun.getDouble(Productos.precioProducto)
 
         // construimos el dialog simplificando la gestión de borrar o editar
         builder // .setNegativeButton(R.string.bt_dialog_cancel, new CancelOnClickListener())

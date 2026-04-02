@@ -25,10 +25,10 @@ abstract class RecaderoDatabase : RoomDatabase() {
 
     companion object {
         @Volatile
-        private var INSTANCE: RecaderoDatabase? = null
+        private var instance: RecaderoDatabase? = null
 
         fun getDatabase(context: Context): RecaderoDatabase =
-            INSTANCE ?: synchronized(this) {
+            instance ?: synchronized(this) {
                 val instance =
                     Room
                         .databaseBuilder(
@@ -36,7 +36,7 @@ abstract class RecaderoDatabase : RoomDatabase() {
                             RecaderoDatabase::class.java,
                             "recadero.db",
                         ).build()
-                INSTANCE = instance
+                Companion.instance = instance
                 instance
             }
     }

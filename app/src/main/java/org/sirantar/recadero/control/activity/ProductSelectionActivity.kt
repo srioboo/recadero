@@ -142,9 +142,9 @@ class ProductSelectionActivity :
         dialog?.dismiss()
         val dialProMod = DialogModifyProduct()
         val bun = Bundle()
-        bun.putInt(Productos.ID_PRODUCTO, idProducto)
+        bun.putInt(Productos.idProducto, idProducto)
         bun.putString(Productos.NOMBRE_PRODUCTO, nombre)
-        bun.putDouble(Productos.PRECIO_PRODUCTO, precio)
+        bun.putDouble(Productos.precioProducto, precio)
         dialProMod.arguments = bun
         dialProMod.show(supportFragmentManager, "DialogModifyProduct")
     }

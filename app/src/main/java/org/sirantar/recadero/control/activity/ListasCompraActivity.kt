@@ -133,7 +133,7 @@ class ListasCompraActivity :
     fun editarProductoLista(view: View) {
         val dialog = DialogEditListaCompraRow()
         val args = Bundle()
-        args.putInt(Productos.ID_PRODUCTO, -1)
+        args.putInt(Productos.idProducto, -1)
         dialog.arguments = args
         dialog.show(supportFragmentManager, "DialogEditListaCompraRow")
     }
@@ -161,9 +161,9 @@ class ListasCompraActivity :
         dialog?.dismiss()
         val dialProMod = DialogModifyProduct()
         val bun = Bundle()
-        bun.putInt(Productos.ID_PRODUCTO, idProducto)
+        bun.putInt(Productos.idProducto, idProducto)
         bun.putString(Productos.NOMBRE_PRODUCTO, nombre)
-        bun.putDouble(Productos.PRECIO_PRODUCTO, precio)
+        bun.putDouble(Productos.precioProducto, precio)
         dialProMod.arguments = bun
         dialProMod.show(supportFragmentManager, "DialogModifyProduct")
     }

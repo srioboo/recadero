@@ -14,8 +14,8 @@ import org.sirantar.recadero.modelo.bean.Productos
 class DialogModifyProduct : DialogFragment() {
     var mListener: DialogModifyProductListener? = null
     private var situacion = 0
-    private var nombre_producto: String? = null
-    private var precio_producto = 0.0
+    private var nombreProducto: String? = null
+    private var precioProducto = 0.0
     private var idProducto = 0
 
     override fun onAttach(activity: Activity) {
@@ -50,15 +50,15 @@ class DialogModifyProduct : DialogFragment() {
 
             situacion = 0
         } else { // si tenemos modificamos producto
-            nombre_producto = bun.getString(Productos.NOMBRE_PRODUCTO)
-            precio_producto = bun.getDouble(Productos.PRECIO_PRODUCTO)
-            idProducto = bun.getInt(Productos.ID_PRODUCTO)
+            nombreProducto = bun.getString(Productos.NOMBRE_PRODUCTO)
+            precioProducto = bun.getDouble(Productos.precioProducto)
+            idProducto = bun.getInt(Productos.idProducto)
 
             // nombre y validacion de nombre
             val nombre = vista.findViewById<View?>(R.id.nombre_producto) as TextView
             val precio = vista.findViewById<View?>(R.id.precio_producto) as TextView
 
-            nombre.setText(nombre_producto)
+            nombre.setText(nombreProducto)
             if (nombre
                     .getText()
                     .toString()
@@ -66,7 +66,7 @@ class DialogModifyProduct : DialogFragment() {
             ) {
                 nombre.setError("2se requiere el nombre el producto")
             }
-            precio.setText(precio_producto.toString())
+            precio.setText(precioProducto.toString())
 
             titulo = "Modificar producto"
 
@@ -145,22 +145,22 @@ class DialogModifyProduct : DialogFragment() {
                     .getDialog()!!
                     .findViewById<View?>(R.id.precio_producto) as TextView
 
-            nombre_producto = nombre.getText().toString()
-            precio_producto = precio.getText().toString().toDouble()
+            nombreProducto = nombre.getText().toString()
+            precioProducto = precio.getText().toString().toDouble()
 
             if (situacion == 0 && nombre.getError() == null) { // creacion
                 mListener!!.onCreateProduct(
                     this@DialogModifyProduct,
-                    nombre_producto,
-                    precio_producto,
+                    nombreProducto,
+                    precioProducto,
                 )
             } else if (situacion == 1 && nombre.getError() == null) { // Modificacion
 
                 mListener!!.onEditProduct(
                     this@DialogModifyProduct,
                     idProducto,
-                    nombre_producto,
-                    precio_producto,
+                    nombreProducto,
+                    precioProducto,
                 )
             } else {
                 this@DialogModifyProduct.getDialog()!!.show()

@@ -18,15 +18,15 @@ data class Productos(
         private const val serialVersionUID = 1L
 
         @JvmField
-        var NOMBRE_PRODUCTO: String = "nombre"
+        var nombreProducto: String = "nombre"
 
         @JvmField
-        var CANTIDAD_PRODUCTO: String = "cantidad"
+        var cantidadProducto: String = "cantidad"
 
         @JvmField
-        var ID_PRODUCTO: String = "idProducto"
+        var idProducto: String = "idProducto"
 
         @JvmField
-        var PRECIO_PRODUCTO: String = "precio"
+        var precioProducto: String = "precio"
     }
 }

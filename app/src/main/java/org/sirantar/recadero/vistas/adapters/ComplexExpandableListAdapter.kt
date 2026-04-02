@@ -172,6 +172,7 @@ class ComplexExpandableListAdapter : BaseExpandableListAdapter {
                             comprados.children.remove(child)
 
                             // actualizarlo en la lista como no comprado
+
                         /* TODO FIX int iAdquirir = lstManger
                                 .actualizaSeleccionProductoDeLista(child, false);
 
@@ -213,8 +214,8 @@ class ComplexExpandableListAdapter : BaseExpandableListAdapter {
 
                     val args = Bundle()
                     args.putString(Productos.NOMBRE_PRODUCTO, nombre)
-                    args.putDouble(Productos.PRECIO_PRODUCTO, cantidad!!.toDouble())
-                    args.putInt(Productos.ID_PRODUCTO, idProducto)
+                    args.putDouble(Productos.precioProducto, cantidad!!.toDouble())
+                    args.putInt(Productos.idProducto, idProducto)
                     dialogEdit.setArguments(args)
                     // TODO FIX dialogEdit.show(manager, "DialogEditListaCompraRow");
                 }
@@ -235,8 +236,8 @@ class ComplexExpandableListAdapter : BaseExpandableListAdapter {
                     val idProducto = child.id
 
                     val args = Bundle()
-                    args.putInt(Productos.ID_PRODUCTO, idProducto)
-                    args.putInt(Productos.CANTIDAD_PRODUCTO, child.cantidad)
+                    args.putInt(Productos.idProducto, idProducto)
+                    args.putInt(Productos.cantidadProducto, child.cantidad)
                     dialogNumber.setArguments(args)
                     // TODO FIX dialogNumber.show(manager, "DialogEditElementNumber");
                 }

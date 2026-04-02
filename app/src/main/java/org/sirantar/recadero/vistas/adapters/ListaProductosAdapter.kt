@@ -44,8 +44,8 @@ class ListaProductosAdapter : ListAdapter<Productos, ListaProductosAdapter.Produ
                     val args =
                         Bundle().apply {
                             putString(Productos.NOMBRE_PRODUCTO, prod.nombreProducto)
-                            putDouble(Productos.PRECIO_PRODUCTO, prod.precio?.toDouble() ?: 0.0)
-                            putInt(Productos.ID_PRODUCTO, prod.id)
+                            putDouble(Productos.precioProducto, prod.precio?.toDouble() ?: 0.0)
+                            putInt(Productos.idProducto, prod.id)
                         }
                     dialogEdit.arguments = args
                     dialogEdit.show(it.supportFragmentManager, "DialogEditListaCompraRow")
