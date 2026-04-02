@@ -3,7 +3,7 @@ package org.sirantar.recadero.modelo.db
 // import TiendaEntity
 import kotlinx.coroutines.flow.Flow
 
-class TiendaRepository: ITiendaDAO {
+class TiendaRepository : ITiendaDAO {
     override suspend fun insertTienda(tienda: TiendaEntity): Long {
         TODO("Not yet implemented")
     }

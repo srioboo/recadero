@@ -3,22 +3,21 @@ package org.sirantar.recadero.modelo.db
 import kotlinx.coroutines.flow.Flow
 
 class ProductoRepository : IProductoDAO {
-
     // Operaciones CRUD
     // fun getAllProductos(): Flow<List<ProductoEntity>> = productoDao.getAllProductos()
 
     // fun getProductoById(id: Long): Flow<ProductoEntity> = productoDao.getProductoById(id)
 
     // fun searchProductos(query: String): Flow<List<ProductoEntity>> =
-     //   productoDao.searchProductos("%$query%")
+    //   productoDao.searchProductos("%$query%")
 
-    //suspend fun insertProducto(producto: ProductoEntity) =
+    // suspend fun insertProducto(producto: ProductoEntity) =
     //    productoDao.insertProducto(producto)
 
-    //suspend fun updateProducto(producto: ProductoEntity) =
+    // suspend fun updateProducto(producto: ProductoEntity) =
     //    productoDao.updateProducto(producto)
 
-    //suspend fun deleteProducto(producto: ProductoEntity) =
+    // suspend fun deleteProducto(producto: ProductoEntity) =
     //    productoDao.deleteProducto(producto)
     override suspend fun insertProducto(producto: ProductoEntity): Long {
         TODO("Not yet implemented")

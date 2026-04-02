@@ -2,9 +2,9 @@ package org.sirantar.recadero.control.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.sirantar.recadero.modelo.db.ProductoEntity
 import org.sirantar.recadero.modelo.db.ProductoRepository
@@ -12,17 +12,22 @@ import org.sirantar.recadero.modelo.db.ProductoRepository
 // Estados para la UI
 sealed class UiState<T> {
     object Loading : UiState<Nothing>()
-    data class Success<T>(val data: T) : UiState<T>()
-    data class Error<T>(val exception: Throwable) : UiState<T>()
+
+    data class Success<T>(
+        val data: T,
+    ) : UiState<T>()
+
+    data class Error<T>(
+        val exception: Throwable,
+    ) : UiState<T>()
 }
 
 class ProductoViewModel(
-    private val repository: ProductoRepository
+    private val repository: ProductoRepository,
 ) : ViewModel() {
-
     // State para productos
-    //private val _productosState = MutableStateFlow<UiState<List<ProductoEntity>>>(UiState.Loading)
-    //val productosState: StateFlow<UiState<List<ProductoEntity>>> = _productosState.asStateFlow()
+    // private val _productosState = MutableStateFlow<UiState<List<ProductoEntity>>>(UiState.Loading)
+    // val productosState: StateFlow<UiState<List<ProductoEntity>>> = _productosState.asStateFlow()
 
     // State para un producto individual
     private val _selectedProducto = MutableStateFlow<ProductoEntity?>(null)
@@ -64,15 +69,21 @@ class ProductoViewModel(
         }
     }
 
-    fun addProducto(nombre: String, precio: Double, tienda: String, marca: String) {
+    fun addProducto(
+        nombre: String,
+        precio: Double,
+        tienda: String,
+        marca: String,
+    ) {
         viewModelScope.launch {
             try {
-                val producto = ProductoEntity(
-                    nombre = nombre,
-                    precio = java.math.BigDecimal(precio),
-                    tienda = tienda,
-                    marca = marca
-                )
+                val producto =
+                    ProductoEntity(
+                        nombre = nombre,
+                        precio = java.math.BigDecimal(precio),
+                        tienda = tienda,
+                        marca = marca,
+                    )
                 repository.insertProducto(producto)
                 loadProductos()
                 _errorMessage.value = null

@@ -10,9 +10,8 @@ import org.sirantar.recadero.modelo.db.ListaCompraEntity
 import org.sirantar.recadero.modelo.db.ListaCompraRepository
 
 class ListaCompraViewModel(
-    private val repository: ListaCompraRepository
+    private val repository: ListaCompraRepository,
 ) : ViewModel() {
-
     private val _listasState = MutableStateFlow<List<ListaCompraEntity>>(emptyList())
     val listasState: StateFlow<List<ListaCompraEntity>> = _listasState.asStateFlow()
 
@@ -35,13 +34,17 @@ class ListaCompraViewModel(
         }
     }
 
-    fun addLista(nombre: String, productoId: Long) {
+    fun addLista(
+        nombre: String,
+        productoId: Long,
+    ) {
         viewModelScope.launch {
             try {
-                val nuevaLista = ListaCompraEntity(
-                    nombre = nombre,
-                    productoId = productoId
-                )
+                val nuevaLista =
+                    ListaCompraEntity(
+                        nombre = nombre,
+                        productoId = productoId,
+                    )
                 repository.insertLista(nuevaLista)
                 _errorMessage.value = null
             } catch (e: Exception) {

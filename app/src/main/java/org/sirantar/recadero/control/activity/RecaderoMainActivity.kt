@@ -9,7 +9,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import org.sirantar.recadero.R
 
-class RecaderoMainActivity : AppCompatActivity(), NavigationDrawerFragment.NavigationDrawerCallbacks {
+class RecaderoMainActivity :
+    AppCompatActivity(),
+    NavigationDrawerFragment.NavigationDrawerCallbacks {
     /**
      * Fragment managing the behaviors, interactions and presentation of the navigation drawer.
      */
@@ -31,19 +33,19 @@ class RecaderoMainActivity : AppCompatActivity(), NavigationDrawerFragment.Navig
         // Set up the drawer.
         mNavigationDrawerFragment?.setUp(
             R.id.navigation_drawer,
-            findViewById<DrawerLayout>(R.id.drawer_layout)
+            findViewById<DrawerLayout>(R.id.drawer_layout),
         )
     }
 
     override fun onNavigationDrawerItemSelected(position: Int) {
         // update the main content by replacing fragments
         val fragmentManager: FragmentManager = supportFragmentManager
-        fragmentManager.beginTransaction()
+        fragmentManager
+            .beginTransaction()
             .replace(
                 R.id.container,
-                PlaceholderFragment.newInstance(position + 1)
-            )
-            .commit()
+                PlaceholderFragment.newInstance(position + 1),
+            ).commit()
     }
 
     fun onSectionAttached(number: Int) {
@@ -62,7 +64,6 @@ class RecaderoMainActivity : AppCompatActivity(), NavigationDrawerFragment.Navig
             title = mTitle
         }
     }
-
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         if (mNavigationDrawerFragment?.isDrawerOpen == false) {
@@ -92,16 +93,15 @@ class RecaderoMainActivity : AppCompatActivity(), NavigationDrawerFragment.Navig
      */
     class PlaceholderFragment : Fragment() {
         override fun onCreateView(
-            inflater: android.view.LayoutInflater, container: android.view.ViewGroup?,
-            savedInstanceState: Bundle?
-        ): android.view.View? {
-            return inflater.inflate(R.layout.fragment_navigation_drawer, container, false)
-        }
+            inflater: android.view.LayoutInflater,
+            container: android.view.ViewGroup?,
+            savedInstanceState: Bundle?,
+        ): android.view.View? = inflater.inflate(R.layout.fragment_navigation_drawer, container, false)
 
         override fun onAttach(context: android.content.Context) {
             super.onAttach(context)
             (context as RecaderoMainActivity).onSectionAttached(
-                arguments?.getInt(ARG_SECTION_NUMBER) ?: 1
+                arguments?.getInt(ARG_SECTION_NUMBER) ?: 1,
             )
         }
 
@@ -126,3 +126,4 @@ class RecaderoMainActivity : AppCompatActivity(), NavigationDrawerFragment.Navig
         }
     }
 }
+// BAD FORMATTING HERE

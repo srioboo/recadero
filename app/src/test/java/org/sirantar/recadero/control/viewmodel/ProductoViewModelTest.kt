@@ -23,7 +23,6 @@ import java.math.BigDecimal
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ProductoViewModelTest {
-
     @get:Rule
     val instantTaskExecutorRule = InstantTaskExecutorRule()
 
@@ -46,69 +45,76 @@ class ProductoViewModelTest {
     }
 
     @Test
-    fun `addProducto calls repository insert and clears error`() = runTest {
-        // Arrange
-        val nombre = "Leche"
-        val precio = 1.50
-        val tienda = "Mercadona"
-        val marca = "Hacendado"
-        
-        coEvery { repository.insertProducto(any()) } returns 1L
+    fun `addProducto calls repository insert and clears error`() =
+        runTest {
+            // Arrange
+            val nombre = "Leche"
+            val precio = 1.50
+            val tienda = "Mercadona"
+            val marca = "Hacendado"
 
-        // Act
-        viewModel.addProducto(nombre, precio, tienda, marca)
-        testDispatcher.scheduler.advanceUntilIdle()
+            coEvery { repository.insertProducto(any()) } returns 1L
 
-        // Assert
-        coVerify {
-            repository.insertProducto(match {
-                it.nombre == nombre && 
-                it.precio == BigDecimal(precio) && 
-                it.tienda == tienda && 
-                it.marca == marca
-            })
+            // Act
+            viewModel.addProducto(nombre, precio, tienda, marca)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            // Assert
+            coVerify {
+                repository.insertProducto(
+                    match {
+                        it.nombre == nombre &&
+                            it.precio == BigDecimal(precio) &&
+                            it.tienda == tienda &&
+                            it.marca == marca
+                    },
+                )
+            }
+            assertEquals(null, viewModel.errorMessage.value)
         }
-        assertEquals(null, viewModel.errorMessage.value)
-    }
 
     @Test
-    fun `selectProducto updates selectedProducto state`() = runTest {
-        // Arrange
-        val productoId = 1L
-        val mockProducto = ProductoEntity(
-            id = productoId,
-            nombre = "Pan",
-            precio = BigDecimal("0.85"),
-            tienda = "Panadería",
-            marca = "Propia"
-        )
-        every { repository.getProductoById(productoId) } returns flowOf(mockProducto)
+    fun `selectProducto updates selectedProducto state`() =
+        runTest {
+            // Arrange
+            val productoId = 1L
+            val mockProducto =
+                ProductoEntity(
+                    id = productoId,
+                    nombre = "Pan",
+                    precio = BigDecimal("0.85"),
+                    tienda = "Panadería",
+                    marca = "Propia",
+                )
+            every { repository.getProductoById(productoId) } returns flowOf(mockProducto)
 
-        // Act
-        viewModel.selectProducto(productoId)
-        testDispatcher.scheduler.advanceUntilIdle()
+            // Act
+            viewModel.selectProducto(productoId)
+            testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
-        assertEquals(mockProducto, viewModel.selectedProducto.value)
-    }
+            // Assert
+            assertEquals(mockProducto, viewModel.selectedProducto.value)
+        }
 
     @Test
-    fun `deleteProducto calls repository delete`() = runTest {
-        // Arrange
-        val mockProducto = ProductoEntity(
-            id = 10L,
-            nombre = "Manzanas",
-            precio = BigDecimal("2.30"),
-            tienda = "Frutería",
-            marca = "Gala"
-        )
+    fun `deleteProducto calls repository delete`() =
+        runTest {
+            // Arrange
+            val mockProducto =
+                ProductoEntity(
+                    id = 10L,
+                    nombre = "Manzanas",
+                    precio = BigDecimal("2.30"),
+                    tienda = "Frutería",
+                    marca = "Gala",
+                )
 
-        // Act
-        viewModel.deleteProducto(mockProducto)
-        testDispatcher.scheduler.advanceUntilIdle()
+            // Act
+            viewModel.deleteProducto(mockProducto)
+            testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
-        coVerify { repository.deleteProducto(mockProducto) }
-        assertEquals(null, viewModel.errorMessage.value)
-    }
+            // Assert
+            coVerify { repository.deleteProducto(mockProducto) }
+            assertEquals(null, viewModel.errorMessage.value)
+        }
 }

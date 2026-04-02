@@ -22,9 +22,10 @@ import org.sirantar.recadero.vistas.dialogs.DialogModifyProduct
 /**
  * Actividad moderna para la gestión de productos usando AndroidX
  */
-class ProductActivity : AppCompatActivity(), DialogModifyProduct.DialogModifyProductListener,
+class ProductActivity :
+    AppCompatActivity(),
+    DialogModifyProduct.DialogModifyProductListener,
     DialogEditListaCompraRow.DialogEditListaCompraRowListener {
-
     var productos: ArrayList<Productos?>? = null
     private val adapter: ListaProductosAdapter? = null
 
@@ -47,8 +48,8 @@ class ProductActivity : AppCompatActivity(), DialogModifyProduct.DialogModifyPro
         return true
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
+    override fun onOptionsItemSelected(item: MenuItem): Boolean =
+        when (item.itemId) {
             R.id.action_add_new -> {
                 val dialog = DialogModifyProduct()
                 dialog.show(supportFragmentManager, "DialogModifyProduct")
@@ -60,47 +61,79 @@ class ProductActivity : AppCompatActivity(), DialogModifyProduct.DialogModifyPro
             }
             else -> super.onOptionsItemSelected(item)
         }
-    }
 
-    override fun onDialogPositiveClickEdit(dialog: DialogFragment?, idProducto: Int, nombre: String?, precio: Double) {
+    override fun onDialogPositiveClickEdit(
+        dialog: DialogFragment?,
+        idProducto: Int,
+        nombre: String?,
+        precio: Double,
+    ) {
         // Implementación pendiente
     }
 
-    override fun onDialogPositiveClickDelete(dialog: DialogFragment?, idProducto: Int) {
+    override fun onDialogPositiveClickDelete(
+        dialog: DialogFragment?,
+        idProducto: Int,
+    ) {
         // Implementación pendiente
     }
 
-    override fun onCreateProduct(dialog: DialogFragment?, nombreProducto: String?, precio: Double) {
+    override fun onCreateProduct(
+        dialog: DialogFragment?,
+        nombreProducto: String?,
+        precio: Double,
+    ) {
         // Implementación pendiente
     }
 
-    override fun onEditProduct(dialog: DialogFragment?, idProducto: Int, nombre: String?, precio: Double) {
+    override fun onEditProduct(
+        dialog: DialogFragment?,
+        idProducto: Int,
+        nombre: String?,
+        precio: Double,
+    ) {
         // Implementación pendiente
     }
 
     class PlaceholderFragment : Fragment() {
         override fun onCreateView(
-            inflater: LayoutInflater, container: ViewGroup?,
-            savedInstanceState: Bundle?
+            inflater: LayoutInflater,
+            container: ViewGroup?,
+            savedInstanceState: Bundle?,
         ): View? {
             val rootView = inflater.inflate(R.layout.fragment_product_selection, container, false)
             val fragment = ProductSelectionFragment()
             fragment.loadData(requireContext()) // Cargar datos desde el repositorio
 
             val campoBusqueda = rootView.findViewById<EditText>(R.id.inputSearch)
-            campoBusqueda.addTextChangedListener(object : TextWatcher {
-                override fun onTextChanged(cs: CharSequence?, arg1: Int, arg2: Int, arg3: Int) {
-                    // Implementar filtro
-                }
-                override fun beforeTextChanged(arg0: CharSequence?, arg1: Int, arg2: Int, arg3: Int) {}
-                override fun afterTextChanged(arg0: Editable?) {}
-            })
+            campoBusqueda.addTextChangedListener(
+                object : TextWatcher {
+                    override fun onTextChanged(
+                        cs: CharSequence?,
+                        arg1: Int,
+                        arg2: Int,
+                        arg3: Int,
+                    ) {
+                        // Implementar filtro
+                    }
+
+                    override fun beforeTextChanged(
+                        arg0: CharSequence?,
+                        arg1: Int,
+                        arg2: Int,
+                        arg3: Int,
+                    ) {}
+
+                    override fun afterTextChanged(arg0: Editable?) {}
+                },
+            )
 
             return rootView
         }
 
         companion object {
             private const val ARG_SECTION_NUMBER = "section_number"
+
             fun newInstance(sectionNumber: Int): PlaceholderFragment {
                 val fragment = PlaceholderFragment()
                 val args = Bundle()

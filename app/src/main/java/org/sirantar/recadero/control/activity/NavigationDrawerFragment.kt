@@ -11,8 +11,6 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -27,7 +25,6 @@ import org.sirantar.recadero.R
  * Fragment used for managing interactions for and presentation of a navigation drawer.
  */
 class NavigationDrawerFragment : Fragment() {
-
     private var mCallbacks: NavigationDrawerCallbacks? = null
     private var mDrawerToggle: ActionBarDrawerToggle? = null
     private var mDrawerLayout: DrawerLayout? = null
@@ -52,25 +49,32 @@ class NavigationDrawerFragment : Fragment() {
         selectItem(mCurrentSelectedPosition)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(
+        view: View,
+        savedInstanceState: Bundle?,
+    ) {
         super.onViewCreated(view, savedInstanceState)
         setHasOptionsMenu(true)
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
     ): View? {
-        mDrawerRecyclerView = inflater.inflate(
-            R.layout.fragment_navigation_drawer, container, false
-        ) as RecyclerView?
+        mDrawerRecyclerView =
+            inflater.inflate(
+                R.layout.fragment_navigation_drawer,
+                container,
+                false,
+            ) as RecyclerView?
 
         mDrawerRecyclerView?.apply {
             /* TODO: revisar
             onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
                 selectItem(position)
             }
-            
+
             adapter = ArrayAdapter(
                 requireContext(),
                 android.R.layout.simple_list_item_activated_1,
@@ -89,7 +93,10 @@ class NavigationDrawerFragment : Fragment() {
     val isDrawerOpen: Boolean
         get() = mDrawerLayout?.isDrawerOpen(mFragmentContainerView!!) == true
 
-    fun setUp(fragmentId: Int, drawerLayout: DrawerLayout?) {
+    fun setUp(
+        fragmentId: Int,
+        drawerLayout: DrawerLayout?,
+    ) {
         mFragmentContainerView = requireActivity().findViewById(fragmentId)
         mDrawerLayout = drawerLayout
 
@@ -101,30 +108,34 @@ class NavigationDrawerFragment : Fragment() {
             setHomeButtonEnabled(true)
         }
 
-        mDrawerToggle = object : ActionBarDrawerToggle(
-            requireActivity(),
-            mDrawerLayout,
-            R.string.navigation_drawer_open,
-            R.string.navigation_drawer_close
-        ) {
-            override fun onDrawerClosed(drawerView: View) {
-                super.onDrawerClosed(drawerView)
-                if (!isAdded) return
-                requireActivity().invalidateOptionsMenu()
-            }
-
-            override fun onDrawerOpened(drawerView: View) {
-                super.onDrawerOpened(drawerView)
-                if (!isAdded) return
-
-                if (!mUserLearnedDrawer) {
-                    mUserLearnedDrawer = true
-                    PreferenceManager.getDefaultSharedPreferences(requireContext())
-                        .edit().putBoolean(PREF_USER_LEARNED_DRAWER, true).apply()
+        mDrawerToggle =
+            object : ActionBarDrawerToggle(
+                requireActivity(),
+                mDrawerLayout,
+                R.string.navigation_drawer_open,
+                R.string.navigation_drawer_close,
+            ) {
+                override fun onDrawerClosed(drawerView: View) {
+                    super.onDrawerClosed(drawerView)
+                    if (!isAdded) return
+                    requireActivity().invalidateOptionsMenu()
                 }
-                requireActivity().invalidateOptionsMenu()
+
+                override fun onDrawerOpened(drawerView: View) {
+                    super.onDrawerOpened(drawerView)
+                    if (!isAdded) return
+
+                    if (!mUserLearnedDrawer) {
+                        mUserLearnedDrawer = true
+                        PreferenceManager
+                            .getDefaultSharedPreferences(requireContext())
+                            .edit()
+                            .putBoolean(PREF_USER_LEARNED_DRAWER, true)
+                            .apply()
+                    }
+                    requireActivity().invalidateOptionsMenu()
+                }
             }
-        }
 
         if (!mUserLearnedDrawer && !mFromSavedInstanceState) {
             mDrawerLayout?.openDrawer(mFragmentContainerView!!)
@@ -165,7 +176,10 @@ class NavigationDrawerFragment : Fragment() {
         mDrawerToggle?.onConfigurationChanged(newConfig)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+    override fun onCreateOptionsMenu(
+        menu: Menu,
+        inflater: MenuInflater,
+    ) {
         if (mDrawerLayout != null && isDrawerOpen) {
             inflater.inflate(R.menu.global, menu)
             showGlobalContextActionBar()

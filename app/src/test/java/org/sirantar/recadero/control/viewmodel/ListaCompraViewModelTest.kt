@@ -22,7 +22,6 @@ import org.sirantar.recadero.modelo.db.ListaCompraRepository
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ListaCompraViewModelTest {
-
     @get:Rule
     val instantTaskExecutorRule = InstantTaskExecutorRule()
 
@@ -45,52 +44,58 @@ class ListaCompraViewModelTest {
     }
 
     @Test
-    fun `loadListas updates listasState with data from repository`() = runTest {
-        // Arrange
-        val listasMock = listOf(
-            ListaCompraEntity(id = 1, nombre = "Compra Semanal", productoId = 10),
-            ListaCompraEntity(id = 2, nombre = "Fiesta", productoId = 11)
-        )
-        every { repository.getAllListas() } returns flowOf(listasMock)
+    fun `loadListas updates listasState with data from repository`() =
+        runTest {
+            // Arrange
+            val listasMock =
+                listOf(
+                    ListaCompraEntity(id = 1, nombre = "Compra Semanal", productoId = 10),
+                    ListaCompraEntity(id = 2, nombre = "Fiesta", productoId = 11),
+                )
+            every { repository.getAllListas() } returns flowOf(listasMock)
 
-        // Act
-        viewModel.loadListas()
-        testDispatcher.scheduler.advanceUntilIdle()
+            // Act
+            viewModel.loadListas()
+            testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
-        assertEquals(listasMock, viewModel.listasState.value)
-        assertEquals(null, viewModel.errorMessage.value)
-    }
-
-    @Test
-    fun `addLista calls repository insert`() = runTest {
-        // Arrange
-        val nombre = "Nueva Lista"
-        val productoId = 5L
-        coEvery { repository.insertLista(any()) } returns 1L
-
-        // Act
-        viewModel.addLista(nombre, productoId)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Assert
-        coVerify {
-            repository.insertLista(match {
-                it.nombre == nombre && it.productoId == productoId
-            })
+            // Assert
+            assertEquals(listasMock, viewModel.listasState.value)
+            assertEquals(null, viewModel.errorMessage.value)
         }
-    }
 
     @Test
-    fun `deleteLista calls repository delete`() = runTest {
-        // Arrange
-        val mockLista = ListaCompraEntity(id = 1, nombre = "Borrar", productoId = 1)
+    fun `addLista calls repository insert`() =
+        runTest {
+            // Arrange
+            val nombre = "Nueva Lista"
+            val productoId = 5L
+            coEvery { repository.insertLista(any()) } returns 1L
 
-        // Act
-        viewModel.deleteLista(mockLista)
-        testDispatcher.scheduler.advanceUntilIdle()
+            // Act
+            viewModel.addLista(nombre, productoId)
+            testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
-        coVerify { repository.deleteLista(mockLista) }
-    }
+            // Assert
+            coVerify {
+                repository.insertLista(
+                    match {
+                        it.nombre == nombre && it.productoId == productoId
+                    },
+                )
+            }
+        }
+
+    @Test
+    fun `deleteLista calls repository delete`() =
+        runTest {
+            // Arrange
+            val mockLista = ListaCompraEntity(id = 1, nombre = "Borrar", productoId = 1)
+
+            // Act
+            viewModel.deleteLista(mockLista)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            // Assert
+            coVerify { repository.deleteLista(mockLista) }
+        }
 }

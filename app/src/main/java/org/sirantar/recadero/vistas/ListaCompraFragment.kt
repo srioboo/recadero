@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package org.sirantar.recadero.vistas
 
@@ -15,14 +15,13 @@ import androidx.fragment.app.Fragment
 import org.sirantar.recadero.R
 import org.sirantar.recadero.modelo.bean.Grupos
 import org.sirantar.recadero.modelo.bean.Productos
-import org.sirantar.recadero.modelo.db.IProductoDAO
 import org.sirantar.recadero.modelo.db.ProductoRepository
 import org.sirantar.recadero.utils.Utils
 import org.sirantar.recadero.vistas.adapters.ComplexExpandableListAdapter
 
 /**
  * Fragmenos correspondiente a la lista de la compra
- * 
+ *
  * @author salrio
  */
 class ListaCompraFragment : Fragment() {
@@ -33,26 +32,30 @@ class ListaCompraFragment : Fragment() {
     private var adapter: ComplexExpandableListAdapter? = null
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
     ): View {
-        val rootView: View = inflater.inflate(
-            R.layout.fragment_listas_compra,
-            container, false
-        )
+        val rootView: View =
+            inflater.inflate(
+                R.layout.fragment_listas_compra,
+                container,
+                false,
+            )
 
         // obtener productos desde base de datos y
         // rellenamos los datos de los grupos
         createData(rootView.getContext())
 
         // creamos el listadapter complejo y añadimos los grupos y sus productos
-        val expListView: ExpandableListView = rootView
-            .findViewById<View?>(R.id.listaCompraExp) as ExpandableListView
+        val expListView: ExpandableListView =
+            rootView
+                .findViewById<View?>(R.id.listaCompraExp) as ExpandableListView
         setAdapter(
             ComplexExpandableListAdapter(
                 rootView.getContext(),
-                groups
-            )
+                groups,
+            ),
         )
         expListView.setAdapter(getAdapter())
 
@@ -60,22 +63,21 @@ class ListaCompraFragment : Fragment() {
         expListView.expandGroup(0, true)
         expListView.expandGroup(1, true)
 
-        //elimina la flecha indicador del grupo
+        // elimina la flecha indicador del grupo
         expListView.setGroupIndicator(null)
 
         // obtenemos los totales
         Utils.actualizaTotalesFromDB(rootView)
 
-        //Vista para lista vacia
+        // Vista para lista vacia
         expListView.setEmptyView(rootView.findViewById<View?>(android.R.id.empty))
-
 
         return rootView
     }
 
     /**
      * Creación de datos para la lista Expandible
-     * 
+     *
      * @param context
      */
     fun createData(context: Context?) {
@@ -113,9 +115,7 @@ class ListaCompraFragment : Fragment() {
         }
     }
 
-    fun getAdapter(): ComplexExpandableListAdapter? {
-        return adapter
-    }
+    fun getAdapter(): ComplexExpandableListAdapter? = adapter
 
     private fun setAdapter(adapter: ComplexExpandableListAdapter?) {
         this.adapter = adapter

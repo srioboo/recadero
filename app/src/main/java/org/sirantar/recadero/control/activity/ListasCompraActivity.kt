@@ -27,9 +27,11 @@ import org.sirantar.recadero.vistas.dialogs.DialogEditListaCompraRow.DialogEditL
 import org.sirantar.recadero.vistas.dialogs.DialogModifyProduct
 import org.sirantar.recadero.vistas.dialogs.DialogModifyProduct.DialogModifyProductListener
 
-class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListener,
-    DialogEditListaCompraRowListener, DialogModifyProductListener {
-
+class ListasCompraActivity :
+    AppCompatActivity(),
+    DialogEditElementNumberListener,
+    DialogEditListaCompraRowListener,
+    DialogModifyProductListener {
     private var fragment: ListaCompraFragment? = null
     var mSectionsPagerAdapter: SectionsPagerAdapter? = null
     private var mViewPager: ViewPager2? = null
@@ -40,9 +42,10 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
     private var mTitle: CharSequence? = null
 
     // Launcher moderno para resultados de actividades
-    private val activityLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        configurarInicializar()
-    }
+    private val activityLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            configurarInicializar()
+        }
 
     protected override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,39 +65,41 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
         mTitle = mDrawerTitle
         mDrawerLayout = findViewById(R.id.menu_lateral)
 
-        mDrawerToggle = object : ActionBarDrawerToggle(
-            this,
-            mDrawerLayout,
-            R.string.drawer_open,
-            R.string.drawer_close
-        ) {
-            override fun onDrawerClosed(view: View) {
-                super.onDrawerClosed(view)
-                supportActionBar?.title = mTitle
-                invalidateOptionsMenu()
-            }
+        mDrawerToggle =
+            object : ActionBarDrawerToggle(
+                this,
+                mDrawerLayout,
+                R.string.drawer_open,
+                R.string.drawer_close,
+            ) {
+                override fun onDrawerClosed(view: View) {
+                    super.onDrawerClosed(view)
+                    supportActionBar?.title = mTitle
+                    invalidateOptionsMenu()
+                }
 
-            override fun onDrawerOpened(drawerView: View) {
-                super.onDrawerOpened(drawerView)
-                supportActionBar?.title = mDrawerTitle
-                invalidateOptionsMenu()
+                override fun onDrawerOpened(drawerView: View) {
+                    super.onDrawerOpened(drawerView)
+                    supportActionBar?.title = mDrawerTitle
+                    invalidateOptionsMenu()
+                }
             }
-        }
 
         val mDrawerList = findViewById<ListView>(R.id.left_drawer)
         val mMenuTitles = arrayOf("Productos", "Tiendas", "Productos New", "RecaderoMain")
-        
+
         mDrawerList.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, mMenuTitles)
 
-        mDrawerList.onItemClickListener = OnItemClickListener { _, _, position, _ ->
-            when (position) {
-                0 -> activityLauncher.launch(Intent(this, ProductSelectionActivity::class.java))
-                1 -> activityLauncher.launch(Intent(this, TiendasActivity::class.java))
-                2 -> activityLauncher.launch(Intent(this, ProductActivity::class.java))
-                3 -> activityLauncher.launch(Intent(this, RecaderoMainActivity::class.java))
+        mDrawerList.onItemClickListener =
+            OnItemClickListener { _, _, position, _ ->
+                when (position) {
+                    0 -> activityLauncher.launch(Intent(this, ProductSelectionActivity::class.java))
+                    1 -> activityLauncher.launch(Intent(this, TiendasActivity::class.java))
+                    2 -> activityLauncher.launch(Intent(this, ProductActivity::class.java))
+                    3 -> activityLauncher.launch(Intent(this, RecaderoMainActivity::class.java))
+                }
+                mDrawerLayout?.closeDrawers()
             }
-            mDrawerLayout?.closeDrawers()
-        }
 
         mDrawerLayout?.addDrawerListener(mDrawerToggle!!)
 
@@ -133,21 +138,24 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
         dialog.show(supportFragmentManager, "DialogEditListaCompraRow")
     }
 
-    override fun onDialogPositiveClick(dialog: DialogFragment?, cantidadProducto: Int, idProducto: Int) {
+    override fun onDialogPositiveClick(
+        dialog: DialogFragment?,
+        cantidadProducto: Int,
+        idProducto: Int,
+    ) {
         actualizarLista()
     }
 
     override fun onDialogNegativeClick(dialog: DialogFragment?) {
         // TODO("Not yet implemented")
         dialog?.dismiss()
-
     }
 
     override fun onDialogPositiveClickEdit(
         dialog: DialogFragment?,
         idProducto: Int,
         nombre: String?,
-        precio: Double
+        precio: Double,
     ) {
         // TODO("Not yet implemented")
         dialog?.dismiss()
@@ -160,7 +168,10 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
         dialProMod.show(supportFragmentManager, "DialogModifyProduct")
     }
 
-    override fun onDialogPositiveClickDelete(dialog: DialogFragment?, idProducto: Int) {
+    override fun onDialogPositiveClickDelete(
+        dialog: DialogFragment?,
+        idProducto: Int,
+    ) {
         actualizarLista()
     }
 
@@ -170,13 +181,24 @@ class ListasCompraActivity : AppCompatActivity(), DialogEditElementNumberListene
         Utils.actualizaTotalesFromDB(fragment?.view)
     }
 
-    override fun onCreateProduct(dialog: DialogFragment?, nombreProducto: String?, precio: Double) {}
+    override fun onCreateProduct(
+        dialog: DialogFragment?,
+        nombreProducto: String?,
+        precio: Double,
+    ) {}
 
-    override fun onEditProduct(dialog: DialogFragment?, idProducto: Int, nombre: String?, precio: Double) {
+    override fun onEditProduct(
+        dialog: DialogFragment?,
+        idProducto: Int,
+        nombre: String?,
+        precio: Double,
+    ) {
         actualizarLista()
     }
 
-    inner class SectionsPagerAdapter(activity: AppCompatActivity) : FragmentStateAdapter(activity) {
+    inner class SectionsPagerAdapter(
+        activity: AppCompatActivity,
+    ) : FragmentStateAdapter(activity) {
         override fun createFragment(position: Int): Fragment {
             val frag = ListaCompraFragment()
             fragment = frag

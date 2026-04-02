@@ -11,7 +11,6 @@ import java.util.Date
 
 @Dao
 interface IListaCompraDAO {
-
     @Insert(onConflict = OnConflictStrategy.Companion.REPLACE)
     suspend fun insertLista(lista: ListaCompraEntity): Long
 
@@ -28,5 +27,8 @@ interface IListaCompraDAO {
     fun getListaById(id: Long): Flow<ListaCompraEntity>
 
     @Query("SELECT * FROM listas_compra WHERE fecha_creacion BETWEEN :startDate AND :endDate")
-    fun getListasByDateRange(startDate: Date, endDate: Date): Flow<List<ListaCompraEntity>>
+    fun getListasByDateRange(
+        startDate: Date,
+        endDate: Date,
+    ): Flow<List<ListaCompraEntity>>
 }

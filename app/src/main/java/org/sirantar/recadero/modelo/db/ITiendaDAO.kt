@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ITiendaDAO {
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTienda(tienda: TiendaEntity): Long
 

@@ -10,16 +10,14 @@ import android.view.ViewGroup
 import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
+import org.sirantar.recadero.R
 import org.sirantar.recadero.modelo.bean.Productos
 import org.sirantar.recadero.vistas.adapters.ListaProductosAdapter
-import org.sirantar.recadero.R
-import org.sirantar.recadero.modelo.db.ProductoRepository
 
 /**
  * Fragmento para la selección de productos.
  */
 open class ProductSelectionFragment : Fragment() {
-    
     // Lista completa de productos
     var productos: List<Productos> = emptyList()
 
@@ -27,12 +25,16 @@ open class ProductSelectionFragment : Fragment() {
     private var adapter: ListaProductosAdapter? = null
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
     ): View {
-        val rootView: View = inflater.inflate(
-            R.layout.fragment_product_selection, container, false
-        )
+        val rootView: View =
+            inflater.inflate(
+                R.layout.fragment_product_selection,
+                container,
+                false,
+            )
 
         // Inicializar RecyclerView
         val recyclerView = rootView.findViewById<RecyclerView>(R.id.listaProdSelc)
@@ -44,14 +46,27 @@ open class ProductSelectionFragment : Fragment() {
 
         // Configurar búsqueda
         val campoBusqueda: EditText = rootView.findViewById(R.id.inputSearch)
-        campoBusqueda.addTextChangedListener(object : TextWatcher {
-            override fun onTextChanged(cs: CharSequence?, start: Int, before: Int, count: Int) {
-                filter(cs.toString())
-            }
+        campoBusqueda.addTextChangedListener(
+            object : TextWatcher {
+                override fun onTextChanged(
+                    cs: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int,
+                ) {
+                    filter(cs.toString())
+                }
 
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun afterTextChanged(s: Editable?) {}
-        })
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int,
+                ) {}
+
+                override fun afterTextChanged(s: Editable?) {}
+            },
+        )
 
         return rootView
     }
@@ -60,11 +75,12 @@ open class ProductSelectionFragment : Fragment() {
      * Filtra la lista de productos basándose en el texto de búsqueda.
      */
     private fun filter(query: String) {
-        val filteredList = if (query.isEmpty()) {
-            productos
-        } else {
-            productos.filter { it.nombreProducto?.contains(query, ignoreCase = true) == true }
-        }
+        val filteredList =
+            if (query.isEmpty()) {
+                productos
+            } else {
+                productos.filter { it.nombreProducto?.contains(query, ignoreCase = true) == true }
+            }
         adapter?.submitList(filteredList)
     }
 
@@ -81,12 +97,11 @@ open class ProductSelectionFragment : Fragment() {
         loadData(context)
     }
 
-    fun getAdapter(): ListaProductosAdapter? {
-        return adapter
-    }
+    fun getAdapter(): ListaProductosAdapter? = adapter
 
     companion object {
         const val ARG_SECTION_NUMBER: String = "section_number"
+
         fun newInstance(sectionNumber: Int): ProductSelectionFragment {
             val fragment = ProductSelectionFragment()
             val args = Bundle()

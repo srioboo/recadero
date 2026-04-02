@@ -26,9 +26,10 @@ import java.util.Locale
 /**
  * Actividad que muestra los productos y los añade a la lista de la compra
  */
-class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListener,
+class ProductSelectionActivity :
+    AppCompatActivity(),
+    DialogModifyProductListener,
     DialogEditListaCompraRowListener {
-    
     var fragment: ProductSelectionFragment? = null
     var mSectionsPagerAdapter: SectionsPagerAdapter? = null
     var mViewPager: ViewPager? = null
@@ -97,7 +98,11 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         return true
     }
 
-    override fun onCreateProduct(dialog: DialogFragment?, nombreProducto: String?, precio: Double) {
+    override fun onCreateProduct(
+        dialog: DialogFragment?,
+        nombreProducto: String?,
+        precio: Double,
+    ) {
         val proMng: ProductoRepository = ProductoRepository()
         try {
             // TODO: replace methods - proMng.guardarProductos(nombreProducto, precio)
@@ -113,7 +118,7 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         dialog: DialogFragment?,
         idProducto: Int,
         nombre: String?,
-        precio: Double
+        precio: Double,
     ) {
         // TODO("Not yet implemented")
         val prodMng: ProductoRepository = ProductoRepository()
@@ -131,7 +136,7 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         dialog: DialogFragment?,
         idProducto: Int,
         nombre: String?,
-        precio: Double
+        precio: Double,
     ) {
         // TODO("Not yet implemented")
         dialog?.dismiss()
@@ -142,12 +147,11 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         bun.putDouble(Productos.PRECIO_PRODUCTO, precio)
         dialProMod.arguments = bun
         dialProMod.show(supportFragmentManager, "DialogModifyProduct")
-
     }
 
     override fun onDialogPositiveClickDelete(
         dialog: DialogFragment?,
-        idProducto: Int
+        idProducto: Int,
     ) {
         // TODO("Not yet implemented")
         val proMng: ProductoRepository = ProductoRepository() // ProductosDAO(this)
@@ -167,7 +171,9 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
         fragment?.getAdapter()?.notifyDataSetChanged()
     }
 
-    inner class SectionsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
+    inner class SectionsPagerAdapter(
+        fm: FragmentManager,
+    ) : FragmentPagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         override fun getItem(position: Int): Fragment {
             val frag = ProductSelectionFragment()
             fragment = frag
@@ -176,9 +182,7 @@ class ProductSelectionActivity : AppCompatActivity(), DialogModifyProductListene
 
         override fun getCount(): Int = 1
 
-        override fun getPageTitle(position: Int): CharSequence {
-            return "Productos".uppercase(Locale.getDefault())
-        }
+        override fun getPageTitle(position: Int): CharSequence = "Productos".uppercase(Locale.getDefault())
     }
 
     companion object {

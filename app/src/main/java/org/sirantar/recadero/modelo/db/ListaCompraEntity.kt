@@ -13,15 +13,14 @@ import java.util.Date
             entity = ProductoEntity::class,
             parentColumns = ["_id"],
             childColumns = ["producto_id"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ]
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
 )
 data class ListaCompraEntity(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "_id") val id: Long = 0,
-
     @ColumnInfo(name = "nombre") val nombre: String,
     @ColumnInfo(name = "fecha_creacion") val fechaCreacion: Date = Date(),
-    @ColumnInfo(name = "producto_id") val productoId: Long
+    @ColumnInfo(name = "producto_id") val productoId: Long,
 )

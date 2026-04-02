@@ -16,9 +16,10 @@ import org.sirantar.recadero.utils.Utils.textToEuros
 import org.sirantar.recadero.vistas.dialogs.DialogEditListaCompraRow
 
 class ListaProductosAdapter : ListAdapter<Productos, ListaProductosAdapter.ProductViewHolder>(ProductoDiffCallback) {
-
     // El ViewHolder ahora es una clase interna que hereda de RecyclerView.ViewHolder
-    inner class ProductViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    inner class ProductViewHolder(
+        view: View,
+    ) : RecyclerView.ViewHolder(view) {
         val name: TextView = view.findViewById(R.id.nombreProduct)
         val price: TextView = view.findViewById(R.id.precio_producto)
         val checkbox: CheckBox = view.findViewById(R.id.checkProduct)
@@ -40,11 +41,12 @@ class ListaProductosAdapter : ListAdapter<Productos, ListaProductosAdapter.Produ
                 val activity = itemView.context as? FragmentActivity
                 activity?.let {
                     val dialogEdit = DialogEditListaCompraRow()
-                    val args = Bundle().apply {
-                        putString(Productos.NOMBRE_PRODUCTO, prod.nombreProducto)
-                        putDouble(Productos.PRECIO_PRODUCTO, prod.precio?.toDouble() ?: 0.0)
-                        putInt(Productos.ID_PRODUCTO, prod.id)
-                    }
+                    val args =
+                        Bundle().apply {
+                            putString(Productos.NOMBRE_PRODUCTO, prod.nombreProducto)
+                            putDouble(Productos.PRECIO_PRODUCTO, prod.precio?.toDouble() ?: 0.0)
+                            putInt(Productos.ID_PRODUCTO, prod.id)
+                        }
                     dialogEdit.arguments = args
                     dialogEdit.show(it.supportFragmentManager, "DialogEditListaCompraRow")
                 }
@@ -53,23 +55,35 @@ class ListaProductosAdapter : ListAdapter<Productos, ListaProductosAdapter.Produ
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.productos_rowlayout, parent, false)
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int,
+    ): ProductViewHolder {
+        val view =
+            LayoutInflater
+                .from(parent.context)
+                .inflate(R.layout.productos_rowlayout, parent, false)
         return ProductViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
+    override fun onBindViewHolder(
+        holder: ProductViewHolder,
+        position: Int,
+    ) {
         holder.bind(getItem(position))
     }
 
     // Movido dentro como companion object para mejor organización
     companion object ProductoDiffCallback : DiffUtil.ItemCallback<Productos>() {
-        override fun areItemsTheSame(oldItem: Productos, newItem: Productos): Boolean {
-            return oldItem.id == newItem.id
-        }
+        override fun areItemsTheSame(
+            oldItem: Productos,
+            newItem: Productos,
+        ): Boolean = oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: Productos, newItem: Productos): Boolean {
+        override fun areContentsTheSame(
+            oldItem: Productos,
+            newItem: Productos,
+        ): Boolean {
             // Asegúrate de que la clase Productos sea una 'data class'
             // para que el operador == funcione correctamente
             return oldItem == newItem

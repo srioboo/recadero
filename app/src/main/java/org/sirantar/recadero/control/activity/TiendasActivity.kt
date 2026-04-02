@@ -21,8 +21,8 @@ class TiendasActivity : AppCompatActivity() {
         // preparamos el adaptador
         val columnas = arrayOf("nombreTienda")
         val vistas = intArrayOf(android.R.id.text1)
-        
-        /* 
+
+        /*
         val cursorAdapter = SimpleCursorAdapter(
             this,
             android.R.layout.simple_list_item_1, null, columnas, vistas, 0
@@ -30,7 +30,7 @@ class TiendasActivity : AppCompatActivity() {
 
         val listaTiendas: ListView = findViewById(R.id.lstTiendas)
         listaTiendas.adapter = cursorAdapter
-        */
+         */
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {

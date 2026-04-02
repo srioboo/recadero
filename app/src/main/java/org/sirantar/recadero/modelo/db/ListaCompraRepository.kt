@@ -26,7 +26,7 @@ class ListaCompraRepository : IListaCompraDAO {
 
     override fun getListasByDateRange(
         startDate: Date,
-        endDate: Date
+        endDate: Date,
     ): Flow<List<ListaCompraEntity>> {
         TODO("Not yet implemented")
     }
