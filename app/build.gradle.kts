@@ -1,5 +1,8 @@
 // Archivo: app/build.gradle.kts
 // Configuración moderna del módulo app con Kotlin y AndroidX
+import org.jlleitschuh.gradle.ktlint.tasks.KtLintCheckTask
+import org.jlleitschuh.gradle.ktlint.tasks.KtLintFormatTask
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
@@ -29,7 +32,7 @@ android {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
@@ -42,31 +45,54 @@ android {
     }
 
     lint {
-        // Muestra los problemas en la consola mientras se compila
         textReport = true
         textOutput = file("linter-info")
-        
-        // Hace que el build falle si hay errores fatales de lint
         abortOnError = true
-        
-        // Comprueba todas las advertencias, incluyendo las que están desactivadas por defecto
         checkAllWarnings = true
-        
-        // Muestra advertencias como errores para forzar la limpieza del código
         warningsAsErrors = true
-        
-        // Comprueba problemas incluso en dependencias externas
         checkDependencies = true
     }
 }
 
+// CONFIGURACIÓN DE RUTAS FORZADAS PARA KTLINT
 ktlint {
     android = true
+    verbose = true
+    outputToConsole = true
     ignoreFailures = false
+
     reporters {
         reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.PLAIN)
-        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.HTML)
     }
+}
+
+// SOLUCIÓN AL "no actions": Forzado manual de archivos en las tareas de Ktlint
+afterEvaluate {
+    tasks.withType<KtLintCheckTask>().configureEach {
+        setSource(
+            fileTree(projectDir) {
+                include("src/**/*.kt")
+                include("*.kts")
+                exclude("**/generated/**")
+                exclude("build/**")
+            },
+        )
+    }
+    tasks.withType<KtLintFormatTask>().configureEach {
+        setSource(
+            fileTree(projectDir) {
+                include("src/**/*.kt")
+                include("*.kts")
+                exclude("**/generated/**")
+                exclude("build/**")
+            },
+        )
+    }
+}
+
+// Hook de compilación
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
+    dependsOn("ktlintFormat")
 }
 
 kotlin {
@@ -88,7 +114,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
-    
+
     // Room
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

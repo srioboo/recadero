@@ -16,7 +16,7 @@ viewpager = "1.1.0"
 viewpager2 = "1.1.0"
 ksp = "2.3.2"
 recyclerview = "1.4.0"
-ktlint = "12.1.1"
+ktlint = "14.2.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
