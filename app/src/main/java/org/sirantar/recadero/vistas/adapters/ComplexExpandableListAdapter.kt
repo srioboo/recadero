@@ -13,6 +13,8 @@ import android.widget.BaseExpandableListAdapter
 import android.widget.ExpandableListView
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.core.util.size
 import org.sirantar.recadero.R
 import org.sirantar.recadero.control.activity.ListasCompraActivity
 import org.sirantar.recadero.modelo.bean.Grupos
@@ -85,7 +87,8 @@ class ComplexExpandableListAdapter : BaseExpandableListAdapter {
             convertView =
                 inflater.inflate(
                     R.layout.lista_compra_rowlayout,
-                    null,
+                    parent,
+                    false,
                 )
         }
 
@@ -99,9 +102,9 @@ class ComplexExpandableListAdapter : BaseExpandableListAdapter {
 
         // cambiamos el color del indicador de cantidad dependiendo de la sublista en la que este
         if (groupPosition == 0) {
-            cantidad.setBackgroundColor(convertView.getResources().getColor(R.color.myblue))
+            cantidad.setBackgroundColor(ContextCompat.getColor(convertView.context, R.color.myblue))
         } else {
-            cantidad.setBackgroundColor(convertView.getResources().getColor(R.color.mygreen))
+            cantidad.setBackgroundColor(ContextCompat.getColor(convertView.context, R.color.mygreen))
         }
 
         val imageEdit = convertView.findViewById<View?>(R.id.edit_lista_row) as ImageView
@@ -260,7 +263,7 @@ class ComplexExpandableListAdapter : BaseExpandableListAdapter {
 
     override fun getGroupCount(): Int {
         // el número de grupos
-        return grupos.size()
+        return grupos.size
     }
 
     override fun getGroupId(groupPosition: Int): Long {
@@ -279,7 +282,8 @@ class ComplexExpandableListAdapter : BaseExpandableListAdapter {
             convertView =
                 inflater.inflate(
                     R.layout.lista_compra_grouplayout,
-                    null,
+                    parent,
+                    false,
                 )
         }
         val group = getGroup(groupPosition) as Grupos

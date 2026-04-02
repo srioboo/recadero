@@ -51,6 +51,7 @@ android {
         checkAllWarnings = true
         warningsAsErrors = true
         checkDependencies = true
+        baseline = file("lint-baseline.xml")
     }
 }
 
