@@ -32,15 +32,29 @@ Ejecutan en la JVM de tu ordenador. Validan los ViewModels y la lógica sin nece
 Ejecutan en un dispositivo físico o emulador. Validan la persistencia en Room y relaciones de BD.
 - **Comando:** `./gradlew connectedAndroidTest`
 
-### 3. Linting y Análisis Estático
-El proyecto utiliza **Android Lint** para asegurar la calidad del código, detectar recursos no usados y problemas de rendimiento o seguridad.
+### 3. Linting Estricto y Análisis Estático
+El proyecto está configurado con **Android Lint** en modo estricto para garantizar la máxima calidad del código.
 
-- **Ejecutar Lint:**
+- **Comando de ejecución:**
   ```bash
   ./gradlew lint
   ```
-- **Reportes:** Tras la ejecución, encontrarás un reporte detallado en formato HTML en:
-  `app/build/reports/lint-results-debug.html`
+
+#### Configuración de Calidad Aplicada:
+Para evitar que código con problemas llegue a producción, se han activado las siguientes reglas en `app/build.gradle.kts`:
+- **`abortOnError = true`**: El build fallará automáticamente si se detectan errores de Lint.
+- **`warningsAsErrors = true`**: Todas las advertencias se tratan como errores (obliga a un código 100% limpio).
+- **`checkAllWarnings = true`**: Se activan todas las inspecciones, incluso las opcionales.
+- **`textReport = true`**: Los resultados se muestran directamente en la consola (stdout) durante el build.
+- **Reporte HTML:** `app/build/reports/lint-results-debug.html`
+
+---
+
+### 4. Formateo Automático (Ktlint)
+Para mantener el código limpio y corregir errores de estilo automáticamente:
+
+- **Verificar estilo:** `./gradlew ktlintCheck`
+- **Corregir automáticamente:** `./gradlew ktlintFormat`
 
 ---
 

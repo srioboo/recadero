@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.ktlint)
 }
 
 android {
@@ -38,6 +39,33 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+
+    lint {
+        // Muestra los problemas en la consola mientras se compila
+        textReport = true
+        textOutput = file("linter-info")
+        
+        // Hace que el build falle si hay errores fatales de lint
+        abortOnError = true
+        
+        // Comprueba todas las advertencias, incluyendo las que están desactivadas por defecto
+        checkAllWarnings = true
+        
+        // Muestra advertencias como errores para forzar la limpieza del código
+        warningsAsErrors = true
+        
+        // Comprueba problemas incluso en dependencias externas
+        checkDependencies = true
+    }
+}
+
+ktlint {
+    android = true
+    ignoreFailures = false
+    reporters {
+        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.PLAIN)
+        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.HTML)
     }
 }
 
